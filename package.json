@@ -1,6 +1,6 @@
 {
   "name": "oh-my-chh",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "private": true,
   "type": "module",
   "description": "Chiphell（chh）论坛专用美化插件，可自由选择多款样式。",

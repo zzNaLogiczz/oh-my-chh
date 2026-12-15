@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { coverPage, EXCEL_FAVICON, guardFavicon, guardTitle } from "../../src/remake/excel/host/cover";
-import { consumeExcelBypass, setExcelBypass } from "../../src/remake/excel/host/bypass";
+import { consumeExcelBypass, openOriginal, setExcelBypass } from "../../src/remake/excel/host/bypass";
 import { createRequestGate, createHostController } from "../../src/remake/excel/host/controller";
 import { fetchExcelPage } from "../../src/remake/excel/host/fetch-page";
 import { mountAppFrame } from "../../src/remake/excel/host/frame";
@@ -85,6 +85,56 @@ describe("app frame", () => {
 });
 
 describe("bypass", () => {
+  const target = "https://www.chiphell.com/forum.php?mod=post&action=reply";
+
+  it("sets the one-shot bypass only in the new tab and detaches its opener before navigation", () => {
+    const store = new Map<string, string>();
+    const child = {
+      opener: window, sessionStorage: { getItem: store.get.bind(store), setItem: store.set.bind(store), removeItem: store.delete.bind(store) },
+      location: { replace: vi.fn() }
+    };
+    const open = vi.spyOn(window, "open").mockReturnValue(child as unknown as Window);
+    openOriginal(window, target, true);
+    expect(open).toHaveBeenCalledWith("", "_blank");
+    expect(child.opener).toBeNull();
+    expect(child.location.replace).toHaveBeenCalledWith(target);
+    expect(consumeExcelBypass(target)).toBe(false);
+    vi.stubGlobal("sessionStorage", child.sessionStorage);
+    expect(consumeExcelBypass(target)).toBe(true);
+    expect(consumeExcelBypass(target)).toBe(false);
+  });
+
+  it("keeps the current sheet covered when opening a new tab is blocked", () => {
+    vi.spyOn(window, "open").mockReturnValue(null);
+    openOriginal(window, target, true);
+    expect(consumeExcelBypass(target)).toBe(false);
+    expect(window.location.href).not.toBe(target);
+  });
+
+  it("uses a detached tab for external links and rejects scripts, invalid URLs and credentials", () => {
+    const open = vi.spyOn(window, "open").mockReturnValue(null);
+    for (const url of ["javascript:alert(1)", "data:text/html,hello", "invalid", "https://user:pass@example.net"]) {
+      openOriginal(window, url, true);
+    }
+    expect(open).not.toHaveBeenCalled();
+    openOriginal(window, "https://example.net/a");
+    expect(open).toHaveBeenCalledExactlyOnceWith("https://example.net/a", "_blank", "noopener,noreferrer");
+    expect(consumeExcelBypass("https://example.net/a")).toBe(false);
+  });
+
+  it("reloads an anchored original in this tab so document_start consumes the bypass", () => {
+    const location = { href: target, origin: window.location.origin, pathname: "/forum.php", search: "?mod=post&action=reply", reload: vi.fn() };
+    const history = { state: {}, replaceState: vi.fn() };
+    const win = { location, history, sessionStorage } as unknown as Window;
+    openOriginal(win, target + "#post");
+    expect(history.replaceState).toHaveBeenCalledWith(history.state, "", target + "#post");
+    expect(location.reload).toHaveBeenCalledOnce();
+    expect(consumeExcelBypass(target + "#post")).toBe(true);
+    openOriginal(win, target);
+    expect(location.href).toBe(target);
+    expect(consumeExcelBypass(target)).toBe(true);
+  });
+
   it("lets exactly one load of the same URL skip Excel mode", () => {
     setExcelBypass("https://www.chiphell.com/space-uid-2.html");
     expect(consumeExcelBypass("https://www.chiphell.com/forum.php")).toBe(false);
@@ -105,7 +155,7 @@ describe("fetchExcelPage", () => {
     }));
     const result = await fetchExcelPage("https://www.chiphell.com/forum-283-1.html");
     expect(result.url).toBe("https://www.chiphell.com/forum-283-1.html");
-    expect(result.page).toMatchObject({ kind: "notice", reason: "login-required" });
+    expect(result.page).toMatchObject({ kind: "message", reason: "login-required" });
     expect(fetch).toHaveBeenCalledWith("https://www.chiphell.com/forum-283-1.html", { credentials: "include" });
   });
 });
@@ -185,7 +235,7 @@ describe("host controller", () => {
     const t = setup(async (url) => ({ page: listPage, url }));
     t.app({ type: "navigate", url: "https://www.chiphell.com/forum-283-1.html", append: false });
     await vi.waitFor(() => expect(t.sent.map((m) => m.type)).toEqual(["loading", "page"]));
-    expect(t.pushState).toHaveBeenCalledWith("https://www.chiphell.com/forum-283-1.html");
+    expect(t.pushState).toHaveBeenCalledWith("https://www.chiphell.com/forum-283-1.html", 0, pages(t.sent)[0].entryId);
     t.close();
   });
 
@@ -193,6 +243,16 @@ describe("host controller", () => {
     const t = setup(async (url) => ({ page: listPage, url }));
     t.app({ type: "navigate", url: "https://www.chiphell.com/forum-283-2.html", append: true });
     await vi.waitFor(() => expect(t.sent.some((m) => m.type === "page" && m.append)).toBe(true));
+    expect(t.pushState).not.toHaveBeenCalled();
+    t.close();
+  });
+
+  it("reports rate limiting without replacing the current URL", async () => {
+    const t = setup(async (url) => ({
+      url, page: { kind: "message", reason: "search-flood", seconds: 10, keyword: "测试", message: "稍后重试", requestedUrl: url }
+    }));
+    t.app({ type: "navigate", url: "https://www.chiphell.com/search.php", append: false });
+    await vi.waitFor(() => expect(pages(t.sent)).toHaveLength(1));
     expect(t.pushState).not.toHaveBeenCalled();
     t.close();
   });
@@ -215,6 +275,26 @@ describe("host controller", () => {
     t.close();
   });
 
+  it("keeps the last request per sheet and only pushes history on the active sheet", async () => {
+    let release!: () => void;
+    const t = setup((url) => url.endsWith("forum.php")
+      ? new Promise((resolve) => { release = () => resolve({ page: indexPage, url }); })
+      : Promise.resolve({ page: listPage, url }));
+    t.app({ type: "navigate", url: "https://www.chiphell.com/forum.php", append: false });
+    t.app({ type: "activate", sheetId: 2, url: "" });
+    t.app({ type: "navigate", url: "https://www.chiphell.com/forum-283-1.html", sheetId: 2, append: false });
+    await vi.waitFor(() => expect(pages(t.sent)).toHaveLength(1));
+    release();
+    await vi.waitFor(() => expect(pages(t.sent)).toHaveLength(2));
+    expect(pages(t.sent).map((page) => page.sheetId)).toEqual([2, 0]);
+    expect(t.pushState).toHaveBeenCalledTimes(1);
+    expect(t.pushState).toHaveBeenCalledWith("https://www.chiphell.com/forum-283-1.html", 2, pages(t.sent)[0].entryId);
+    t.controller.onPopState(2);
+    await vi.waitFor(() => expect(pages(t.sent)[2]).toMatchObject({ pop: true, sheetId: 2 }));
+    expect(t.pushState).toHaveBeenCalledTimes(1);
+    t.close();
+  });
+
   it("reports network failures in plain words", async () => {
     const t = setup(async () => { throw new TypeError("Failed to fetch"); });
     t.app({ type: "navigate", url: "https://www.chiphell.com/forum.php", append: false });
@@ -226,6 +306,14 @@ describe("host controller", () => {
     const t = setup(vi.fn());
     t.app({ type: "open-original", url: "https://www.chiphell.com/space-uid-2.html" });
     await vi.waitFor(() => expect(t.openOriginal).toHaveBeenCalledWith("https://www.chiphell.com/space-uid-2.html"));
+    t.close();
+  });
+
+  it("forwards an explicit new-tab request through the port", async () => {
+    const t = setup(vi.fn());
+    const url = "https://www.chiphell.com/space-uid-2.html";
+    t.app({ type: "open-original", url, newTab: true });
+    await vi.waitFor(() => expect(t.openOriginal).toHaveBeenCalledWith(url, true));
     t.close();
   });
 

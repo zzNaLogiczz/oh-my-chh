@@ -16,7 +16,7 @@ describe("portal routes", () => {
     expect(route("/portal.php?mod=list&catid=1")).toBe("portal-list");
     expect(route("/article-35543-1.html")).toBe("article");
     expect(route("/portal.php?mod=view&aid=35543&page=2")).toBe("article");
-    expect(route("/portal.php?mod=comment&id=35543&idtype=aid")).toBe("unsupported");
+    expect(route("/portal.php?mod=comment&id=35543&idtype=aid")).toBe("generic");
   });
 });
 

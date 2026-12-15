@@ -37,6 +37,20 @@ describe("extension build output", { timeout: 60_000 }, () => {
     for (const bundle of ["content/main.js", "popup/popup.js", "excel/app.js"]) expect(read(bundle)).not.toMatch(/exceljs/i);
   });
 
+  it("shares one lazy workbook parser and counts shared code in the Excel budgets", () => {
+    const chunks = distFiles().filter((file) => file.startsWith("assets/") && file.endsWith(".js"));
+    const parsers = chunks.filter((file) => /exceljs/i.test(read(file)));
+    expect(parsers).toHaveLength(1);
+    const parser = parsers[0];
+    expect(read("excel/options.js")).toContain(parser);
+    const app = read("excel/app.js");
+    expect(app.match(/import\(["'`][^"'`]+["'`]\)/g)?.some((call) => call.includes(parser))).toBe(true);
+    expect(app).not.toMatch(/from\s*["'`][^"'`]*importer-/);
+    const shared = chunks.reduce((bytes, file) => file === parser ? bytes : bytes + size(file), 0);
+    expect(size("excel/app.js") + shared).toBeLessThanOrEqual(200_000);
+    expect(size("excel/options.js") + shared + size(parser)).toBeLessThanOrEqual(1_600_000);
+  });
+
   it("ships no retired theme, island or home-remake artifacts and no sources", () => {
     const files = distFiles();
     expect(files.filter((file) => file.startsWith("themes/"))).toEqual([]);

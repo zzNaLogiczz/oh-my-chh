@@ -1,5 +1,5 @@
 // 导入工作簿的本机存储：只在扩展页面（iframe / 导入页 / 弹窗）调用，content script 永不读取
-import { EXCEL_WORKBOOK_KEY } from "../prefs";
+import { EXCEL_PREFS_KEY, EXCEL_WORKBOOK_KEY, normalizeExcelPrefs, type ExcelPrefs } from "../prefs";
 import { serializeWorkbook, type WorkbookModel } from "./model";
 
 /** 工作簿摘要：弹窗只显示文件名与工作表数，不必把整个（最大 8MB 的）工作簿读进来 */
@@ -24,10 +24,15 @@ function area(): chrome.storage.StorageArea | undefined {
   }
 }
 
-export async function saveWorkbook(model: WorkbookModel): Promise<void> {
+export async function saveWorkbook(model: WorkbookModel, prefs?: ExcelPrefs): Promise<void> {
   // 先做体积检查：超限直接抛 WorkbookTooLargeError，避免写入一半撞配额
   serializeWorkbook(model);
-  await area()?.set({ [EXCEL_WORKBOOK_KEY]: model, [EXCEL_WORKBOOK_INFO_KEY]: summarize(model) });
+  // 导入时把显示名和工作簿一起写入，避免第二次写入失败后标题与内容不符。
+  await area()?.set({
+    [EXCEL_WORKBOOK_KEY]: model,
+    [EXCEL_WORKBOOK_INFO_KEY]: summarize(model),
+    ...(prefs ? { [EXCEL_PREFS_KEY]: normalizeExcelPrefs(prefs) } : {})
+  });
 }
 
 function isWorkbookModel(value: unknown): value is WorkbookModel {

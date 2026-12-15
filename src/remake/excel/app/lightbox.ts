@@ -1,13 +1,19 @@
-// 看大图：双击批注里的缩略图，在整个窗口正中铺开显示；左右键 / 按钮翻看本帖可见图片，Esc 或点空白处关闭
+// 浮动图片只覆盖工作区中的对象范围，功能区与其余单元格仍可操作。
+import { icon } from "./icons";
+import { loadPicture, pictureSize, type Picture } from "./image-loader";
 
-export interface LightboxImage { src: string; name: string }
+export type LightboxImage = Picture;
+export interface PictureState { index: number; count: number; mode: "auto" | "original" | "fit" }
+let current: { close(): void; action(name: string): void } | null = null;
 
-let current: { close(): void } | null = null;
-
-/** 关掉正在显示的大图（老板键、隐藏图片、翻到别的页面时调用） */
-export function closeLightbox(): void {
-  current?.close();
+export function pictureAction(name: string): void { current?.action(name); }
+export function onPictureChange(listener: (state: PictureState | null) => void): () => void {
+  const handle = (event: Event) => listener((event as CustomEvent<PictureState | null>).detail);
+  document.addEventListener("xl-picture", handle);
+  return () => document.removeEventListener("xl-picture", handle);
 }
+
+export function closeLightbox(): void { current?.close(); }
 
 function el<K extends keyof HTMLElementTagNameMap>(tag: K, className: string, text?: string): HTMLElementTagNameMap[K] {
   const node = document.createElement(tag);
@@ -16,91 +22,172 @@ function el<K extends keyof HTMLElementTagNameMap>(tag: K, className: string, te
   return node;
 }
 
-function iconButton(className: string, text: string, label: string): HTMLButtonElement {
-  const button = el("button", className, text);
-  button.type = "button";
-  button.title = label;
-  button.setAttribute("aria-label", label);
-  return button;
-}
-
-export function openLightbox(images: LightboxImage[], start: number): void {
+export function openLightbox(images: Picture[], start: number): void {
   closeLightbox();
   if (!images.length) return;
-  const restoreFocus = document.activeElement instanceof HTMLElement ? document.activeElement : null;
-  let index = Math.min(Math.max(start, 0), images.length - 1);
-
-  const box = el("div", images.length > 1 ? "xl-lightbox" : "xl-lightbox is-single");
-  box.setAttribute("role", "dialog");
-  box.setAttribute("aria-modal", "true");
-  box.setAttribute("aria-label", "图片预览");
-  box.tabIndex = -1;
-  const stage = el("div", "xl-lb-stage");
+  const before = document.activeElement;
+  let index = Math.max(0, Math.min(start, images.length - 1));
+  let angle = 0, dx = 0, dy = 0;
+  let mode: PictureState["mode"] = "auto";
+  let w: number, h: number;
+  let cancel: (() => void) | undefined;
+  const layer = el("div", "xl-lightbox");
+  layer.setAttribute("role", "group");
+  layer.setAttribute("aria-label", "浮动图片");
+  layer.tabIndex = -1;
+  const obj = el("div", "po-obj");
   const img = el("img", "xl-lb-img");
-  img.referrerPolicy = "no-referrer";
-  img.decoding = "async";
-  stage.append(img);
-  const status = el("div", "xl-lb-status");
-  const close = iconButton("xl-lb-close", "✕", "关闭（Esc）");
-  const prev = iconButton("xl-lb-prev", "‹", "上一张（←）");
-  const next = iconButton("xl-lb-next", "›", "下一张（→）");
-  const bar = el("div", "xl-lb-bar");
+  img.draggable = false;
+  const status = el("span", "xl-lb-status");
+  status.setAttribute("role", "status");
+  const label = el("div", "po-tag");
+  label.setAttribute("aria-live", "polite");
   const name = el("span", "xl-lb-name");
   const count = el("span", "xl-lb-count");
-  const zoom = el("button", "xl-lb-zoom", "原始大小");
-  zoom.type = "button";
-  bar.append(name, count, zoom);
-  box.append(stage, status, close, prev, next, bar);
+  const rotate = el("button", "po-rot");
+  rotate.title = "向右旋转 90°";
+  rotate.setAttribute("aria-label", rotate.title);
+  rotate.append(icon("rotate", 14));
+  rotate.onclick = () => action("picRotate");
+  obj.append(img, status, rotate);
+  for (const x of [0, 50, 100]) for (const y of [0, 50, 100]) {
+    if (x === 50 && y === 50) continue;
+    const handle = el("i", "po-h");
+    handle.style.left = x + "%";
+    handle.style.top = y + "%";
+    obj.append(handle);
+  }
+  layer.append(obj, label);
+  (document.querySelector(".xl-body") ?? document.body).append(layer);
 
-  function setActual(actual: boolean): void {
-    box.classList.toggle("is-actual", actual);
-    zoom.textContent = actual ? "适应窗口" : "原始大小";
+  function notify(state: PictureState | null): void {
+    document.dispatchEvent(new CustomEvent("xl-picture", { detail: state }));
   }
 
-  function show(target: number): void {
-    // 首尾相接：第一张往前是最后一张
-    index = (target + images.length) % images.length;
+  let position: () => void;
+  function place(): void {
+    const bw = layer.clientWidth || window.innerWidth, bh = layer.clientHeight || window.innerHeight;
+    const tagWidth = label.offsetWidth;
+    // 只旋转图像，控制点始终包住旋转后的外框，图片说明保持正向。
+    const [width, height] = angle % 180 ? [h, w] : [w, h];
+    const fit = Math.min(Math.max(1, bw - 80) / width, Math.max(1, bh - 90) / height);
+    const scale = mode === "original" ? 1 : mode === "fit" ? fit : Math.min(1, fit);
+    const W = Math.round(width * scale), H = Math.round(height * scale);
+    const x = Math.round((bw - W) / 2), y = Math.round((bh - H) / 2 - 8);
+    obj.style.width = W + "px";
+    obj.style.height = H + "px";
+    img.style.width = Math.round(w * scale) + "px";
+    img.style.height = Math.round(h * scale) + "px";
+    img.style.transform = "translate(-50%, -50%) rotate(" + angle + "deg)";
+    // 只在切图和尺寸变化时测量，拖动只更新位移，并保留可抓住的部分。
+    position = () => {
+      dx = Math.min(bw - 32 - x, Math.max(32 - W - x, dx));
+      dy = Math.min(bh - 32 - y, Math.max(32 - H - y, dy));
+      obj.style.transform = "translate(" + (x + dx) + "px," + (y + dy) + "px)";
+      const left = Math.max(0, Math.min(x + dx, bw - tagWidth));
+      const top = Math.min(bh - 25, y + H + dy + 5);
+      label.style.transform = "translate(" + left + "px," + top + "px)";
+    };
+    position();
+  }
+
+  function show(): void {
+    cancel?.();
+    // 每张图独立起步，不能沿用上一张的放大请求或尚未清空的 naturalWidth。
+    mode = "auto";
+    layer.classList.remove("is-actual");
+    angle = dx = dy = 0;
     const image = images[index];
-    setActual(false);
-    box.classList.remove("is-error");
-    box.classList.add("is-loading");
-    status.textContent = "加载中…";
-    img.onload = () => { box.classList.remove("is-loading"); status.textContent = ""; };
-    img.onerror = () => { box.classList.remove("is-loading"); box.classList.add("is-error"); status.textContent = "图片加载失败"; };
-    img.alt = image.name;
-    img.src = image.src;
+    const size = pictureSize(image);
+    w = size.width ?? 980;
+    h = w / size.ratio;
     name.textContent = image.name;
-    name.title = image.name;
-    count.textContent = `${index + 1} / ${images.length}`;
-    stage.scrollTop = 0;
-    stage.scrollLeft = 0;
+    count.textContent = (index + 1) + " / " + images.length;
+    label.replaceChildren("图片 ", count, image.floor ? "　#" + image.floor + " 楼" : "",
+      "　", name, image.size ? "　" + image.size : "", "　← → 切换，Esc 关闭");
+    label.title = label.textContent;
+    status.textContent = "加载中…";
+    img.alt = image.name;
+    img.style.visibility = "hidden";
+    cancel = loadPicture(img, image, (ok) => {
+      status.textContent = ok ? "" : "图片加载失败";
+      if (ok) {
+        if (img.naturalWidth && img.naturalHeight) {
+          w = img.naturalWidth;
+          h = img.naturalHeight;
+        }
+        img.style.visibility = "";
+      }
+      place();
+    });
   }
 
-  function dispose(): void {
-    box.remove();
-    current = null;
-    restoreFocus?.focus({ preventScroll: true });
+  function action(command: string): void {
+    switch (command) {
+      case "picPrev": case "picNext": {
+        const next = index + (command === "picPrev" ? -1 : 1);
+        if (next < 0 || next >= images.length) return;
+        index = next;
+        show();
+        break;
+      }
+      case "picOrig": case "picFit": case "picAuto":
+        mode = command === "picOrig" ? "original" : command === "picFit" ? "fit" : "auto";
+        layer.classList.toggle("is-actual", mode === "original");
+        dx = dy = 0;
+        break;
+      case "picRotate": angle = (angle + 90) % 360; break;
+      case "picClose": dispose(); return;
+    }
+    notify({ index, count: images.length, mode });
+    place();
+    layer.focus({ preventScroll: true });
   }
 
-  // 点图片切换“适应窗口 / 原始大小”，点图片以外的空白处关闭
-  img.addEventListener("click", () => setActual(!box.classList.contains("is-actual")));
-  zoom.addEventListener("click", () => setActual(!box.classList.contains("is-actual")));
-  box.addEventListener("click", (event) => { if (event.target === box || event.target === stage) dispose(); });
-  close.addEventListener("click", dispose);
-  prev.addEventListener("click", () => show(index - 1));
-  next.addEventListener("click", () => show(index + 1));
-  box.addEventListener("keydown", (event) => {
-    const step = event.key === "ArrowRight" ? 1 : event.key === "ArrowLeft" ? -1 : 0;
-    if (event.key !== "Escape" && !step) return;
-    // 方向键与 Esc 只给大图用，不再传给下面的网格
+  let dragged = false;
+  obj.onpointerdown = (event) => {
+    if (event.button !== 0 || rotate.contains(event.target as Node)) return;
+    const x = event.clientX - dx, y = event.clientY - dy;
+    dragged = false;
+    obj.setPointerCapture(event.pointerId);
+    obj.onpointermove = (move) => {
+      dx = move.clientX - x;
+      dy = move.clientY - y;
+      dragged = true;
+      position();
+    };
+    obj.onlostpointercapture = () => { obj.onpointermove = null; };
+  };
+  obj.onclick = (event) => {
+    if (!dragged && !rotate.contains(event.target as Node)) action(mode === "original" ? "picAuto" : "picOrig");
+  };
+  function onKey(event: KeyboardEvent): void {
+    if (event.isComposing || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+    if (event.target instanceof Element && event.target.closest("input, textarea, select, .xl-dialog, .xl-menu")) return;
+    const cmd = event.key === "ArrowLeft" ? "picPrev" : event.key === "ArrowRight" ? "picNext" : event.key === "Escape" ? "picClose" : null;
+    if (!cmd) return;
     event.preventDefault();
     event.stopPropagation();
-    if (event.key === "Escape") dispose();
-    else if (images.length > 1) show(index + step);
-  });
-
-  document.body.append(box);
-  current = { close: dispose };
-  show(index);
-  box.focus({ preventScroll: true });
+    action(cmd);
+  }
+  function outside(event: PointerEvent): void {
+    if (event.target instanceof Element && !event.target.closest(".po-obj, .po-tag, .rb, .xl-tabs, .xl-dialog, .xl-menu")) dispose();
+  }
+  const observer = typeof ResizeObserver === "function" ? new ResizeObserver(place) : null;
+  observer?.observe(layer);
+  document.addEventListener("keydown", onKey, true);
+  document.addEventListener("pointerdown", outside, true);
+  function dispose(): void {
+    observer?.disconnect();
+    document.removeEventListener("keydown", onKey, true);
+    document.removeEventListener("pointerdown", outside, true);
+    cancel?.();
+    layer.remove();
+    current = null;
+    notify(null);
+    if (before instanceof HTMLElement) before.focus({ preventScroll: true });
+  }
+  current = { close: dispose, action };
+  show();
+  action("picAuto");
 }

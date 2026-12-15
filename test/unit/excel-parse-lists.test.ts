@@ -17,11 +17,11 @@ describe("detectExcelRoute", () => {
     expect(route("/search.php?mod=forum&searchid=2604&kw=5090")).toBe("search");
   });
 
-  it("separates the portal entry from unsupported pages", () => {
+  it("separates the portal entry from profiles and generic pages", () => {
     expect(route("/")).toBe("portal-home");
     expect(route("/portal.php")).toBe("portal-home");
-    expect(route("/space-uid-2.html")).toBe("unsupported");
-    expect(route("/home.php?mod=space&do=pm")).toBe("unsupported");
+    expect(route("/space-uid-2.html")).toBe("space");
+    expect(route("/home.php?mod=space&do=pm")).toBe("generic");
   });
 });
 

@@ -12,9 +12,9 @@ const COVER_CSS =
   "html{overflow:hidden!important;background:#fff!important}" +
   "html[data-omchh-excel] body{display:none!important}" +
   "#omchh-excel-skeleton{position:fixed;inset:0;z-index:2147483646;pointer-events:none;" +
-  "background:linear-gradient(#217346 0 56px,#f3f3f3 56px 164px,transparent 164px)," +
-  "repeating-linear-gradient(#0000 0 19px,#e1e1e1 19px 20px)," +
-  "repeating-linear-gradient(90deg,#0000 0 63px,#e1e1e1 63px 64px),#fff}";
+  "background:linear-gradient(#217346 0 62px,#f3f2f1 62px 158px,#fff 158px 186px,#f3f3f3 186px 206px,transparent 206px)," +
+  "repeating-linear-gradient(#0000 0 19px,#e1e1e1 19px 20px) 0 6px," +
+  "repeating-linear-gradient(90deg,#0000 0 71px,#e1e1e1 71px 72px) 40px 0,#fff}";
 
 export function coverPage(doc: Document): void {
   const root = doc.documentElement;
@@ -38,8 +38,13 @@ export function removeSkeleton(doc: Document): void {
 }
 
 /** 监听整个文档：页面后续写入或修改 <title> 时立即改回 */
-export function guardTitle(doc: Document, title: string): () => void {
-  const enforce = () => { if (doc.title !== title) doc.title = title; };
+export function guardTitle(doc: Document, title: string, onPageTitle?: (value: string) => void): () => void {
+  const enforce = () => {
+    if (doc.title === title) return;
+    // 首次进入资料页时原始标题可能是唯一的页面名称。先记下它，再同步覆盖。
+    if (doc.title) onPageTitle?.(doc.title);
+    doc.title = title;
+  };
   enforce();
   const observer = new MutationObserver(enforce);
   observer.observe(doc.documentElement, { subtree: true, childList: true, characterData: true });
@@ -65,4 +70,28 @@ export function guardFavicon(doc: Document): () => void {
   const observer = new MutationObserver(enforce);
   observer.observe(doc.documentElement, { subtree: true, childList: true });
   return () => observer.disconnect();
+}
+
+/** 原网页临时盖上工作簿，保留原节点与焦点，避免重载丢失表单内容。 */
+export function captureOriginal(win: Window): () => void {
+  const doc = win.document;
+  const title = doc.querySelector("title")?.textContent;
+  const icons = [...doc.querySelectorAll<HTMLLinkElement>('link[rel~="icon"]')].map((link) => ({
+    link, parent: link.parentNode!, next: link.nextSibling
+  }));
+  const focus = doc.activeElement;
+  const { scrollX, scrollY } = win;
+  return () => {
+    removeSkeleton(doc);
+    doc.getElementById("omchh-excel-cover")?.remove();
+    delete doc.documentElement.dataset.omchhExcel;
+    doc.getElementById(FAVICON_ID)?.remove();
+    for (const { link, parent, next } of icons.reverse()) {
+      parent.insertBefore(link, next?.parentNode === parent ? next : null);
+    }
+    if (title == null) doc.querySelector("title")?.remove();
+    else doc.title = title;
+    if (focus instanceof HTMLElement) focus.focus({ preventScroll: true });
+    if (win.scrollX !== scrollX || win.scrollY !== scrollY) win.scrollTo(scrollX, scrollY);
+  };
 }

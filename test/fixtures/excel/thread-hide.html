@@ -1,0 +1,458 @@
+<!DOCTYPE html><html><head><title>联想刃系列台式机更换主板注意事项 - 电脑讨论(新) - Chiphell - 分享与交流用户体验</title><script>var discuz_uid = '100000';</script>
+</head><body><div id="hd"><div id="um"><p><a href="home.php?mod=space&amp;do=notice" id="myprompt" class="a showmenu">提醒</a></p></div></div>
+<div id="wp" class="wp"><div id="pt" class="bm cl">
+<div class="z">
+<a href="./" class="nvhm" title="首页">Chiphell - 分享与交流用户体验</a><em>»</em><a href="forum.php">社区</a> <em>›</em> <a href="forum.php?gid=3">讨论区-生活与技术的讨论</a> <em>›</em> <a href="forum-146-1.html">电脑讨论(新)</a> <em>›</em> <a href="thread-2661810-1-1.html">联想刃系列台式机更换主板注意事项</a>
+</div>
+</div><div id="ct"><div id="postlist" class="pl bm"><div class="hm ptn">
+<span class="xg1">查看:</span> <span class="xi1">44511</span><span class="pipe">|</span><span class="xg1">回复:</span> <span class="xi1">110</span>
+</div><h1 class="ts">
+<a href="forum.php?mod=forumdisplay&amp;fid=146&amp;filter=typeid&amp;typeid=987">[机箱]</a>
+<span id="thread_subject">联想刃系列台式机更换主板注意事项</span>
+</h1><div id="post_56407990"><table class="plhin"><tbody><tr>
+<td class="pls"><div class="pls cl favatar"><div class="pi"><div class="authi"><a href="space-uid-455349.html" class="xw1">seoul</a>
+</div></div><p><em><a href="home.php?mod=spacecp&amp;ac=usergroup&amp;gid=38">天使</a></em></p></div></td>
+<td class="plc"><div class="pi"><div class="pti"><div class="authi"><em id="authorposton56407990">发表于 2024-12-30 13:50</em><a href="forum.php?mod=viewthread&amp;tid=2661810&amp;page=1&amp;authorid=455349">只看该作者</a></div></div><strong>
+<a href="thread-2661810-1-1.html" id="postnum56407990">
+<em>1</em><sup>#</sup></a>
+</strong></div>
+<div class="pct"><div class="pcb"><div class="t_fsz"><table>
+<tbody><tr>
+<td class="t_f" id="postmessage_56407990">
+<br>
+<br>
+前几年购买的刃7000拆卡机，已经陆陆续续开始换机了。如果只想换主板升级，请往下看：<br>
+1、前置音频接口已知有两种接线方式<br>
+
+<ignore_js_op>
+
+<img id="aimg_11160803" src="static/image/common/none.gif" zoomfile="https://static.chiphell.com/forum/202412/30/122347z0fp8qaavk80yx5c.jpg" file="https://static.chiphell.com/forum/202412/30/122347z0fp8qaavk80yx5c.jpg" class="zoom" width="337">
+
+<div class="tip tip_4 aimg_tip" id="aimg_11160803_menu">
+<div class="xs0">
+<p><strong>前置音频接线布局.jpg</strong> <em class="xg1">(54.14 KB, 下载次数: 159)</em></p>
+<p>
+
+
+</p>
+
+<p class="xg1 y">2024-12-30 12:23 上传</p>
+
+</div>
+<div class="tip_horn"></div>
+</div>
+
+</ignore_js_op>
+<br>
+这两种接线方式都可以用网上的联想机箱转接线转接（有可能左右声道反向），但是必须在realtek音频控制面板，启用“<font color="Red">禁用前面板检测</font>”，选择输出输入设备类型（耳机麦克风），否则前置音频不起作用。<br>
+如果是自己接线的话，参考以下图片：（没有红双线的话，接红线）<br>
+
+<ignore_js_op>
+
+<img id="aimg_11160814" src="static/image/common/none.gif" zoomfile="https://static.chiphell.com/forum/202412/30/122915gqmf8r8qmuvubw8v.jpg" file="https://static.chiphell.com/forum/202412/30/122915gqmf8r8qmuvubw8v.jpg" class="zoom" width="285">
+
+<div class="tip tip_4 aimg_tip" id="aimg_11160814_menu">
+<div class="xs0">
+<p><strong>前置音频转接.jpg</strong> <em class="xg1">(64.63 KB, 下载次数: 175)</em></p>
+<p>
+
+
+</p>
+
+<p class="xg1 y">2024-12-30 12:29 上传</p>
+
+</div>
+<div class="tip_horn"></div>
+</div>
+
+</ignore_js_op>
+<br>
+2、机箱logo灯的接线方法<br>
+<div class="locked">tester，如果您要查看本帖隐藏内容请<a href="forum.php?mod=post&amp;action=reply&amp;fid=146&amp;tid=2661810">回复</a></div><br>
+先看拆解图。大家仔细看接头，有发现猫腻吗？联想为了防止机箱被用在第三方主板，不管是机箱还是主板，都做了防改处理，增加迷惑线，修改默认定义等等。<br>
+改线的方式有两种：<br>
+（1）红黑两条线接到F_PANEL的MSGLED上面（红2黑4）。<br>
+优缺点：休眠时logo灯会闪烁。由于供电不足，<font color="Red">亮度很低</font>，只能晚上看得见。<br>
+（2）购买argb接头，焊上红黑线，接在argb上（5V）<br>
+优缺点：亮度正常。但是<font color="Red">休眠时不亮</font><br>
+3、机箱开关最简单。接到F_PANEL（主板上有标记）的pwr即可（不分线序）<br>
+4、ARGB集线器用不成了，只能拆掉。<br>
+我推测，里面只有7条线是有用的，USB5v，d+，d-，gnd，ARGB5v，data，gnd，问题是没办法区分。<br>
+区分以后，分成两个插头，usb2.0和argb，应该就能满血复活了。<br>
+请有这款主板的大神研究研究<br>
+5、cpu散热器报废了，只能9代intelcpu才能用。不好处理<br>
+电源要根据你的整机功耗，考虑是否更换（按照额定功率，别听网上的反向虚标啥的）<br>
+6、前置USB3.0接口可以直接插，不用改线。<br>
+最后，强烈建议：<font color="DarkOrange"><font>整机更换</font></font>，不要折腾机箱<br>
+</td>
+</tr>
+</tbody></table>
+
+</div><div id="comment_56407990" class="cm cmlist">
+</div><dl id="ratelog_56407990" class="rate">
+<dd>
+<div id="post_rate_56407990"></div>
+<table class="ratl">
+<tbody><tr>
+<th class="xw1" width="120"><a href="forum.php?mod=misc&amp;action=viewratings&amp;tid=2661810&amp;pid=56407990" title="查看全部评分"> 参与人数 <span class="xi1">4</span></a></th><th class="xw1" width="80">邪恶指数 <i><span class="xi1">+40</span></i></th>
+<th></th>
+</tr>
+</tbody><tbody class="ratl_l"><tr id="rate_56407990_30211">
+<td>
+<a href="space-uid-30211.html"></a> <a href="space-uid-30211.html">witson</a>
+</td><td class="xi1"> + 20</td>
+<td class="xg1"></td>
+</tr>
+<tr id="rate_56407990_303739">
+<td>
+<a href="space-uid-303739.html"></a> <a href="space-uid-303739.html">longpowercn</a>
+</td><td class="xi1"> + 5</td>
+<td class="xg1"></td>
+</tr>
+<tr id="rate_56407990_309211">
+<td>
+<a href="space-uid-309211.html"></a> <a href="space-uid-309211.html">错庞末班车</a>
+</td><td class="xi1"> + 5</td>
+<td class="xg1"></td>
+</tr>
+<tr id="rate_56407990_65981">
+<td>
+<a href="space-uid-65981.html"></a> <a href="space-uid-65981.html">醉酒棕熊</a>
+</td><td class="xi1"> + 10</td>
+<td class="xg1"></td>
+</tr>
+</tbody>
+</table>
+
+</dd>
+</dl></div></div><a class="fastre" href="forum.php?mod=post&amp;action=reply&amp;fid=146&amp;tid=2661810&amp;reppost=56407990&amp;extra=page%3D1&amp;page=1">回复</a></td></tr></tbody></table></div><div id="post_56408644"><table class="plhin"><tbody><tr>
+<td class="pls"><div class="pls cl favatar"><div class="pi"><div class="authi"><a href="space-uid-149955.html" class="xw1">z82638275</a>
+</div></div><p><em><a href="home.php?mod=spacecp&amp;ac=usergroup&amp;gid=42">力天使</a></em></p></div></td>
+<td class="plc"><div class="pi"><div class="pti"><div class="authi"><em id="authorposton56408644">发表于 2024-12-30 14:10</em><a href="forum.php?mod=viewthread&amp;tid=2661810&amp;page=1&amp;authorid=149955">只看该作者</a></div></div><strong>
+<a href="forum.php?mod=redirect&amp;goto=findpost&amp;ptid=2661810&amp;pid=56408644" id="postnum56408644">
+<em>2</em><sup>#</sup></a>
+</strong></div>
+<div class="pct"><div class="pcb"><div class="t_fsz"><table><tbody><tr><td class="t_f" id="postmessage_56408644">
+OEM的机器升级主板太费劲了</td></tr></tbody></table>
+
+</div><div id="comment_56408644" class="cm cmlist">
+</div></div></div><a class="fastre" href="forum.php?mod=post&amp;action=reply&amp;fid=146&amp;tid=2661810&amp;repquote=56408644&amp;extra=page%3D1&amp;page=1">回复</a></td></tr></tbody></table></div><div id="post_56408672"><table class="plhin"><tbody><tr>
+<td class="pls"><div class="pls cl favatar"><div class="pi"><div class="authi"><a href="space-uid-236424.html" class="xw1">偶尔</a>
+</div></div><p><em><a href="home.php?mod=spacecp&amp;ac=usergroup&amp;gid=48">小恶魔</a></em></p></div></td>
+<td class="plc"><div class="pi"><div class="pti"><div class="authi"><em id="authorposton56408672">发表于 2024-12-30 14:14</em><a href="forum.php?mod=viewthread&amp;tid=2661810&amp;page=1&amp;authorid=236424">只看该作者</a></div></div><strong>
+<a href="forum.php?mod=redirect&amp;goto=findpost&amp;ptid=2661810&amp;pid=56408672" id="postnum56408672">
+<em>3</em><sup>#</sup></a>
+</strong></div>
+<div class="pct"><div class="pcb"><div class="t_fsz"><table><tbody><tr><td class="t_f" id="postmessage_56408672">
+看下,以前也买了这个</td></tr></tbody></table>
+
+</div><div id="comment_56408672" class="cm cmlist">
+</div></div></div><a class="fastre" href="forum.php?mod=post&amp;action=reply&amp;fid=146&amp;tid=2661810&amp;repquote=56408672&amp;extra=page%3D1&amp;page=1">回复</a></td></tr></tbody></table></div><div id="post_56408844"><table class="plhin"><tbody><tr>
+<td class="pls"><div class="pls cl favatar"><div class="pi"><div class="authi"><a href="space-uid-227060.html" class="xw1">wusuowei88</a>
+</div></div><p><em><a href="home.php?mod=spacecp&amp;ac=usergroup&amp;gid=42">力天使</a></em></p></div></td>
+<td class="plc"><div class="pi"><div class="pti"><div class="authi"><em id="authorposton56408844">发表于 2024-12-30 14:33</em><a href="forum.php?mod=viewthread&amp;tid=2661810&amp;page=1&amp;authorid=227060">只看该作者</a></div></div><strong>
+<a href="forum.php?mod=redirect&amp;goto=findpost&amp;ptid=2661810&amp;pid=56408844" id="postnum56408844">
+<em>4</em><sup>#</sup></a>
+</strong></div>
+<div class="pct"><div class="pcb"><div class="t_fsz"><table><tbody><tr><td class="t_f" id="postmessage_56408844">
+学习一下</td></tr></tbody></table>
+
+</div><div id="comment_56408844" class="cm cmlist">
+</div></div></div><a class="fastre" href="forum.php?mod=post&amp;action=reply&amp;fid=146&amp;tid=2661810&amp;repquote=56408844&amp;extra=page%3D1&amp;page=1">回复</a></td></tr></tbody></table></div><div id="post_56408931"><table class="plhin"><tbody><tr>
+<td class="pls"><div class="pls cl favatar"><div class="pi"><div class="authi"><a href="space-uid-447442.html" class="xw1">SeAstW</a>
+</div></div><p><em><a href="home.php?mod=spacecp&amp;ac=usergroup&amp;gid=41">能天使</a></em></p></div></td>
+<td class="plc"><div class="pi"><div class="pti"><div class="authi"><em id="authorposton56408931">发表于 2024-12-30 14:44</em><a href="forum.php?mod=viewthread&amp;tid=2661810&amp;page=1&amp;authorid=447442">只看该作者</a></div></div><strong>
+<a href="forum.php?mod=redirect&amp;goto=findpost&amp;ptid=2661810&amp;pid=56408931" id="postnum56408931">
+<em>5</em><sup>#</sup></a>
+</strong></div>
+<div class="pct"><div class="pcb"><div class="t_fsz"><table><tbody><tr><td class="t_f" id="postmessage_56408931">
+现在在用的就是刃7000P，准备明年直接全部重新换了</td></tr></tbody></table>
+
+</div><div id="comment_56408931" class="cm cmlist">
+</div></div></div><a class="fastre" href="forum.php?mod=post&amp;action=reply&amp;fid=146&amp;tid=2661810&amp;repquote=56408931&amp;extra=page%3D1&amp;page=1">回复</a></td></tr></tbody></table></div><div id="post_56408990"><table class="plhin"><tbody><tr>
+<td class="pls"><div class="pls cl favatar"><div class="pi"><div class="authi"><a href="space-uid-457430.html" class="xw1">VariedValiance</a>
+</div></div><p><em><a href="home.php?mod=spacecp&amp;ac=usergroup&amp;gid=41">能天使</a></em></p></div></td>
+<td class="plc"><div class="pi"><div class="pti"><div class="authi"><em id="authorposton56408990">发表于 2024-12-30 14:52</em><a href="forum.php?mod=viewthread&amp;tid=2661810&amp;page=1&amp;authorid=457430">只看该作者</a></div></div><strong>
+<a href="forum.php?mod=redirect&amp;goto=findpost&amp;ptid=2661810&amp;pid=56408990" id="postnum56408990">
+<em>6</em><sup>#</sup></a>
+</strong></div>
+<div class="pct"><div class="pcb"><div class="t_fsz"><table><tbody><tr><td class="t_f" id="postmessage_56408990">
+看看是什么定义，居然还有防盗设计</td></tr></tbody></table>
+
+</div><div id="comment_56408990" class="cm cmlist">
+</div></div></div><a class="fastre" href="forum.php?mod=post&amp;action=reply&amp;fid=146&amp;tid=2661810&amp;repquote=56408990&amp;extra=page%3D1&amp;page=1">回复</a></td></tr></tbody></table></div><div id="post_56409033"><table class="plhin"><tbody><tr>
+<td class="pls"><div class="pls cl favatar"><div class="pi"><div class="authi"><a href="space-uid-354938.html" class="xw1">fallible</a>
+</div></div><p><em><a href="home.php?mod=spacecp&amp;ac=usergroup&amp;gid=41">能天使</a></em></p></div></td>
+<td class="plc"><div class="pi"><div class="pti"><div class="authi"><em id="authorposton56409033">发表于 2024-12-30 14:59</em><a href="forum.php?mod=viewthread&amp;tid=2661810&amp;page=1&amp;authorid=354938">只看该作者</a></div></div><strong>
+<a href="forum.php?mod=redirect&amp;goto=findpost&amp;ptid=2661810&amp;pid=56409033" id="postnum56409033">
+<em>7</em><sup>#</sup></a>
+</strong></div>
+<div class="pct"><div class="pcb"><div class="t_fsz"><table><tbody><tr><td class="t_f" id="postmessage_56409033">
+学习了</td></tr></tbody></table>
+
+</div><div id="comment_56409033" class="cm cmlist">
+</div></div></div><a class="fastre" href="forum.php?mod=post&amp;action=reply&amp;fid=146&amp;tid=2661810&amp;repquote=56409033&amp;extra=page%3D1&amp;page=1">回复</a></td></tr></tbody></table></div><div id="post_56409050"><table class="plhin"><tbody><tr>
+<td class="pls"><div class="pls cl favatar"><div class="pi"><div class="authi"><a href="space-uid-151024.html" class="xw1">lefeixiang82</a>
+</div></div><p><em><a href="home.php?mod=spacecp&amp;ac=usergroup&amp;gid=40">权天使</a></em></p></div></td>
+<td class="plc"><div class="pi"><div class="pti"><div class="authi"><em id="authorposton56409050">发表于 2024-12-30 15:02</em><a href="forum.php?mod=viewthread&amp;tid=2661810&amp;page=1&amp;authorid=151024">只看该作者</a></div></div><strong>
+<a href="forum.php?mod=redirect&amp;goto=findpost&amp;ptid=2661810&amp;pid=56409050" id="postnum56409050">
+<em>8</em><sup>#</sup></a>
+</strong></div>
+<div class="pct"><div class="pcb"><div class="t_fsz"><table><tbody><tr><td class="t_f" id="postmessage_56409050">
+感谢大佬提供的信息</td></tr></tbody></table>
+
+</div><div id="comment_56409050" class="cm cmlist">
+</div></div></div><a class="fastre" href="forum.php?mod=post&amp;action=reply&amp;fid=146&amp;tid=2661810&amp;repquote=56409050&amp;extra=page%3D1&amp;page=1">回复</a></td></tr></tbody></table></div><div id="post_56409067"><table class="plhin"><tbody><tr>
+<td class="pls"><div class="pls cl favatar"><div class="pi"><div class="authi"><a href="space-uid-19619.html" class="xw1">cuixiang</a>
+</div></div><p><em><a href="home.php?mod=spacecp&amp;ac=usergroup&amp;gid=43">主天使</a></em></p></div></td>
+<td class="plc"><div class="pi"><div class="pti"><div class="authi"><em id="authorposton56409067">发表于 2024-12-30 15:06</em><a href="forum.php?mod=viewthread&amp;tid=2661810&amp;page=1&amp;authorid=19619">只看该作者</a></div></div><strong>
+<a href="forum.php?mod=redirect&amp;goto=findpost&amp;ptid=2661810&amp;pid=56409067" id="postnum56409067">
+<em>9</em><sup>#</sup></a>
+</strong></div>
+<div class="pct"><div class="pcb"><div class="t_fsz"><table><tbody><tr><td class="t_f" id="postmessage_56409067">
+先收藏</td></tr></tbody></table>
+
+</div><div id="comment_56409067" class="cm cmlist">
+</div></div></div><a class="fastre" href="forum.php?mod=post&amp;action=reply&amp;fid=146&amp;tid=2661810&amp;repquote=56409067&amp;extra=page%3D1&amp;page=1">回复</a></td></tr></tbody></table></div><div id="post_56409098"><table class="plhin"><tbody><tr>
+<td class="pls"><div class="pls cl favatar"><div class="pi"><div class="authi"><a href="space-uid-322796.html" class="xw1">c2h6o</a>
+</div></div><p><em><a href="home.php?mod=spacecp&amp;ac=usergroup&amp;gid=42">力天使</a></em></p></div></td>
+<td class="plc"><div class="pi"><div class="pti"><div class="authi"><em id="authorposton56409098">发表于 2024-12-30 15:10</em><a href="forum.php?mod=viewthread&amp;tid=2661810&amp;page=1&amp;authorid=322796">只看该作者</a></div></div><strong>
+<a href="forum.php?mod=redirect&amp;goto=findpost&amp;ptid=2661810&amp;pid=56409098" id="postnum56409098">
+<em>10</em><sup>#</sup></a>
+</strong></div>
+<div class="pct"><div class="pcb"><div class="t_fsz"><table><tbody><tr><td class="t_f" id="postmessage_56409098">
+联想机箱的前置面板线一向都是要自己重新定义的，包括灯，按键，音频，USB。<br>
+其实品牌机都一样，HP的也是需要的。</td></tr></tbody></table>
+
+</div><div id="comment_56409098" class="cm cmlist">
+</div></div></div><a class="fastre" href="forum.php?mod=post&amp;action=reply&amp;fid=146&amp;tid=2661810&amp;repquote=56409098&amp;extra=page%3D1&amp;page=1">回复</a></td></tr></tbody></table></div><div id="post_56409102"><table class="plhin"><tbody><tr>
+<td class="pls"><div class="pls cl favatar"><div class="pi"><div class="authi"><a href="space-uid-316438.html" class="xw1">wswcx</a>
+</div></div><p><em><a href="home.php?mod=spacecp&amp;ac=usergroup&amp;gid=41">能天使</a></em></p></div></td>
+<td class="plc"><div class="pi"><div class="pti"><div class="authi"><em id="authorposton56409102">发表于 2024-12-30 15:12</em><a href="forum.php?mod=viewthread&amp;tid=2661810&amp;page=1&amp;authorid=316438">只看该作者</a></div></div><strong>
+<a href="forum.php?mod=redirect&amp;goto=findpost&amp;ptid=2661810&amp;pid=56409102" id="postnum56409102">
+<em>11</em><sup>#</sup></a>
+</strong></div>
+<div class="pct"><div class="pcb"><div class="t_fsz"><table><tbody><tr><td class="t_f" id="postmessage_56409102">
+感谢提供针脚定义</td></tr></tbody></table>
+
+</div><div id="comment_56409102" class="cm cmlist">
+</div></div></div><a class="fastre" href="forum.php?mod=post&amp;action=reply&amp;fid=146&amp;tid=2661810&amp;repquote=56409102&amp;extra=page%3D1&amp;page=1">回复</a></td></tr></tbody></table></div><div id="post_56409413"><table class="plhin"><tbody><tr>
+<td class="pls"><div class="pls cl favatar"><div class="pi"><div class="authi"><a href="space-uid-372855.html" class="xw1">gbawrc</a>
+</div></div><p><em><a href="home.php?mod=spacecp&amp;ac=usergroup&amp;gid=5">禁止访问</a></em></p></div></td>
+<td class="plc"><div class="pi"><div class="pti"><div class="authi"><em id="authorposton56409413">发表于 2024-12-30 15:50</em><a href="forum.php?mod=viewthread&amp;tid=2661810&amp;page=1&amp;authorid=372855">只看该作者</a></div></div><strong>
+<a href="forum.php?mod=redirect&amp;goto=findpost&amp;ptid=2661810&amp;pid=56409413" id="postnum56409413">
+<em>12</em><sup>#</sup></a>
+</strong></div>
+<div class="pct"><div class="pcb"><div class="locked">提示: <em>作者被禁止或删除 内容自动屏蔽</em></div></div></div><a class="fastre" href="forum.php?mod=post&amp;action=reply&amp;fid=146&amp;tid=2661810&amp;repquote=56409413&amp;extra=page%3D1&amp;page=1">回复</a></td></tr></tbody></table></div><div id="post_56409783"><table class="plhin"><tbody><tr>
+<td class="pls"><div class="pls cl favatar"><div class="pi"><div class="authi"><a href="space-uid-404405.html" class="xw1">FalChen</a>
+</div></div><p><em><a href="home.php?mod=spacecp&amp;ac=usergroup&amp;gid=39">大天使</a></em></p></div></td>
+<td class="plc"><div class="pi"><div class="pti"><div class="authi"><em id="authorposton56409783">发表于 2024-12-30 16:42</em><a href="forum.php?mod=viewthread&amp;tid=2661810&amp;page=1&amp;authorid=404405">只看该作者</a></div></div><strong>
+<a href="forum.php?mod=redirect&amp;goto=findpost&amp;ptid=2661810&amp;pid=56409783" id="postnum56409783">
+<em>13</em><sup>#</sup></a>
+</strong></div>
+<div class="pct"><div class="pcb"><div class="t_fsz"><table><tbody><tr><td class="t_f" id="postmessage_56409783">
+14线？是6代7代CPU那些？我现在正在用P320。。。好像我这个就是14线，还想着升级一下。。。。。。</td></tr></tbody></table>
+
+</div><div id="comment_56409783" class="cm cmlist">
+</div></div></div><a class="fastre" href="forum.php?mod=post&amp;action=reply&amp;fid=146&amp;tid=2661810&amp;repquote=56409783&amp;extra=page%3D1&amp;page=1">回复</a></td></tr></tbody></table></div><div id="post_56410258"><table class="plhin"><tbody><tr>
+<td class="pls"><div class="pls cl favatar"><div class="pi"><div class="authi"><a href="space-uid-27640.html" class="xw1">ylw1945</a>
+</div></div><p><em><a href="home.php?mod=spacecp&amp;ac=usergroup&amp;gid=41">能天使</a></em></p></div></td>
+<td class="plc"><div class="pi"><div class="pti"><div class="authi"><em id="authorposton56410258">发表于 2024-12-30 17:46</em><a href="forum.php?mod=viewthread&amp;tid=2661810&amp;page=1&amp;authorid=27640">只看该作者</a></div></div><strong>
+<a href="forum.php?mod=redirect&amp;goto=findpost&amp;ptid=2661810&amp;pid=56410258" id="postnum56410258">
+<em>14</em><sup>#</sup></a>
+</strong></div>
+<div class="pct"><div class="pcb"><div class="t_fsz"><table><tbody><tr><td class="t_f" id="postmessage_56410258">
+前面偶尔得到一个X58年代的联想工作站机箱，买了一套普通主板转接线，还没来得及试，按理说，那个年代的，应该不受影响吧<img src="static/image/smiley/diy/99.gif" smilieid="396" alt=""> </td></tr></tbody></table>
+
+</div><div id="comment_56410258" class="cm cmlist">
+</div></div></div><a class="fastre" href="forum.php?mod=post&amp;action=reply&amp;fid=146&amp;tid=2661810&amp;repquote=56410258&amp;extra=page%3D1&amp;page=1">回复</a></td></tr></tbody></table></div><div id="post_56410274"><table class="plhin"><tbody><tr>
+<td class="pls"><div class="pls cl favatar"><div class="pi"><div class="authi"><a href="space-uid-432860.html" class="xw1">Pakwing</a>
+</div></div><p><em><a href="home.php?mod=spacecp&amp;ac=usergroup&amp;gid=38">天使</a></em></p></div></td>
+<td class="plc"><div class="pi"><div class="pti"><div class="authi"><em id="authorposton56410274">发表于 2024-12-30 17:49</em><a href="forum.php?mod=viewthread&amp;tid=2661810&amp;page=1&amp;authorid=432860">只看该作者</a></div></div><strong>
+<a href="forum.php?mod=redirect&amp;goto=findpost&amp;ptid=2661810&amp;pid=56410274" id="postnum56410274">
+<em>15</em><sup>#</sup></a>
+</strong></div>
+<div class="pct"><div class="pcb"><div class="t_fsz"><table><tbody><tr><td class="t_f" id="postmessage_56410274">
+感谢提供<br>
+<br>
+</td></tr></tbody></table>
+
+</div><div id="comment_56410274" class="cm cmlist">
+</div></div></div><a class="fastre" href="forum.php?mod=post&amp;action=reply&amp;fid=146&amp;tid=2661810&amp;repquote=56410274&amp;extra=page%3D1&amp;page=1">回复</a></td></tr></tbody></table></div><div id="post_56411346"><table class="plhin"><tbody><tr>
+<td class="pls"><div class="pls cl favatar"><div class="pi"><div class="authi"><a href="space-uid-369026.html" class="xw1">lmwa</a>
+</div></div><p><em><a href="home.php?mod=spacecp&amp;ac=usergroup&amp;gid=40">权天使</a></em></p></div></td>
+<td class="plc"><div class="pi"><div class="pti"><div class="authi"><em id="authorposton56411346">发表于 2024-12-30 22:05</em><a href="forum.php?mod=viewthread&amp;tid=2661810&amp;page=1&amp;authorid=369026">只看该作者</a></div></div><strong>
+<a href="forum.php?mod=redirect&amp;goto=findpost&amp;ptid=2661810&amp;pid=56411346" id="postnum56411346">
+<em>16</em><sup>#</sup></a>
+</strong></div>
+<div class="pct"><div class="pcb"><div class="t_fsz"><table><tbody><tr><td class="t_f" id="postmessage_56411346">
+折腾机箱也可以，就是自己重新买前置面板接线……<img src="static/image/smiley/diy/fd.gif" smilieid="390" alt=""></td></tr></tbody></table>
+
+</div><div id="comment_56411346" class="cm cmlist">
+</div></div></div><a class="fastre" href="forum.php?mod=post&amp;action=reply&amp;fid=146&amp;tid=2661810&amp;repquote=56411346&amp;extra=page%3D1&amp;page=1">回复</a></td></tr></tbody></table></div><div id="post_56411475"><table class="plhin"><tbody><tr>
+<td class="pls"><div class="pls cl favatar"><div class="pi"><div class="authi"><a href="space-uid-441884.html" class="xw1">七尺大汉</a>
+</div></div><p><em><a href="home.php?mod=spacecp&amp;ac=usergroup&amp;gid=38">天使</a></em></p></div></td>
+<td class="plc"><div class="pi"><div class="pti"><div class="authi"><em id="authorposton56411475">发表于 2024-12-30 22:36</em><a href="forum.php?mod=viewthread&amp;tid=2661810&amp;page=1&amp;authorid=441884">只看该作者</a></div></div><strong>
+<a href="forum.php?mod=redirect&amp;goto=findpost&amp;ptid=2661810&amp;pid=56411475" id="postnum56411475">
+<em>17</em><sup>#</sup></a>
+</strong></div>
+<div class="pct"><div class="pcb"><div class="t_fsz"><table><tbody><tr><td class="t_f" id="postmessage_56411475">
+最近才掏了一块2080ti替换之前的1066<br>
+默认状态双考插座显示460W左右。<br>
+感觉还能再战3年。<br>
+话说手上还有一个断了一条腿的华硕AP201，以后换机估摸着也不用再买机箱了。<br>
+折腾联想这个机箱的话，主要还是音频和开关机键，USB是通用的，灯光这个，有没有区别不大。<br>
+不过啊，机箱又不值钱，建议全换了！！！</td></tr></tbody></table>
+
+</div><div id="comment_56411475" class="cm cmlist">
+</div></div></div><a class="fastre" href="forum.php?mod=post&amp;action=reply&amp;fid=146&amp;tid=2661810&amp;repquote=56411475&amp;extra=page%3D1&amp;page=1">回复</a></td></tr></tbody></table></div><div id="post_56412489"><table class="plhin"><tbody><tr>
+<td class="pls"><div class="pls cl favatar"><div class="pi"><div class="authi"><a href="space-uid-455552.html" class="xw1">zhgnfun</a>
+</div></div><p><em><a href="home.php?mod=spacecp&amp;ac=usergroup&amp;gid=39">大天使</a></em></p></div></td>
+<td class="plc"><div class="pi"><div class="pti"><div class="authi"><em id="authorposton56412489">发表于 2024-12-31 09:07</em><a href="forum.php?mod=viewthread&amp;tid=2661810&amp;page=1&amp;authorid=455552">只看该作者</a></div></div><strong>
+<a href="forum.php?mod=redirect&amp;goto=findpost&amp;ptid=2661810&amp;pid=56412489" id="postnum56412489">
+<em>18</em><sup>#</sup></a>
+</strong></div>
+<div class="pct"><div class="pcb"><div class="t_fsz"><table><tbody><tr><td class="t_f" id="postmessage_56412489">
+还是别折腾了，之前折腾Z230SFF换主板，转接的费死劲了</td></tr></tbody></table>
+
+</div><div id="comment_56412489" class="cm cmlist">
+</div></div></div><a class="fastre" href="forum.php?mod=post&amp;action=reply&amp;fid=146&amp;tid=2661810&amp;repquote=56412489&amp;extra=page%3D1&amp;page=1">回复</a></td></tr></tbody></table></div><div id="post_56412511"><table class="plhin"><tbody><tr>
+<td class="pls"><div class="pls cl favatar"><div class="pi"><div class="authi"><a href="space-uid-455813.html" class="xw1">robin_zou</a>
+</div></div><p><em><a href="home.php?mod=spacecp&amp;ac=usergroup&amp;gid=38">天使</a></em></p></div></td>
+<td class="plc"><div class="pi"><div class="pti"><div class="authi"><em id="authorposton56412511">发表于 2024-12-31 09:10</em><a href="forum.php?mod=viewthread&amp;tid=2661810&amp;page=1&amp;authorid=455813">只看该作者</a></div></div><strong>
+<a href="forum.php?mod=redirect&amp;goto=findpost&amp;ptid=2661810&amp;pid=56412511" id="postnum56412511">
+<em>19</em><sup>#</sup></a>
+</strong></div>
+<div class="pct"><div class="pcb"><div class="t_fsz"><table><tbody><tr><td class="t_f" id="postmessage_56412511">
+联想刃7000用户，感觉还能再战3年</td></tr></tbody></table>
+
+</div><div id="comment_56412511" class="cm cmlist">
+</div></div></div><a class="fastre" href="forum.php?mod=post&amp;action=reply&amp;fid=146&amp;tid=2661810&amp;repquote=56412511&amp;extra=page%3D1&amp;page=1">回复</a></td></tr></tbody></table></div><div id="post_56412534"><table class="plhin"><tbody><tr>
+<td class="pls"><div class="pls cl favatar"><div class="pi"><div class="authi"><a href="space-uid-361300.html" class="xw1">pcboy112</a>
+</div></div><p><em><a href="home.php?mod=spacecp&amp;ac=usergroup&amp;gid=42">力天使</a></em></p></div></td>
+<td class="plc"><div class="pi"><div class="pti"><div class="authi"><em id="authorposton56412534">发表于 2024-12-31 09:14</em><a href="forum.php?mod=viewthread&amp;tid=2661810&amp;page=1&amp;authorid=361300">只看该作者</a></div></div><strong>
+<a href="forum.php?mod=redirect&amp;goto=findpost&amp;ptid=2661810&amp;pid=56412534" id="postnum56412534">
+<em>20</em><sup>#</sup></a>
+</strong></div>
+<div class="pct"><div class="pcb"><div class="t_fsz"><table><tbody><tr><td class="t_f" id="postmessage_56412534">
+<br>
+<br>
+9000k2021的机箱就差logo和ther_hd这2个不知道换板怎么接<img src="static/image/smiley/diy/fd.gif" smilieid="390" alt=""><br>
+<br>
+感谢楼主解决了logo</td></tr></tbody></table>
+
+</div><div id="comment_56412534" class="cm cmlist">
+</div></div></div><a class="fastre" href="forum.php?mod=post&amp;action=reply&amp;fid=146&amp;tid=2661810&amp;repquote=56412534&amp;extra=page%3D1&amp;page=1">回复</a></td></tr></tbody></table></div><div id="post_56412611"><table class="plhin"><tbody><tr>
+<td class="pls"><div class="pls cl favatar"><div class="pi"><div class="authi"><a href="space-uid-280988.html" class="xw1">cbag</a>
+</div></div><p><em><a href="home.php?mod=spacecp&amp;ac=usergroup&amp;gid=39">大天使</a></em></p></div></td>
+<td class="plc"><div class="pi"><div class="pti"><div class="authi"><em id="authorposton56412611">发表于 2024-12-31 09:23</em><a href="forum.php?mod=viewthread&amp;tid=2661810&amp;page=1&amp;authorid=280988">只看该作者</a></div></div><strong>
+<a href="forum.php?mod=redirect&amp;goto=findpost&amp;ptid=2661810&amp;pid=56412611" id="postnum56412611">
+<em>21</em><sup>#</sup></a>
+</strong></div>
+<div class="pct"><div class="pcb"><div class="t_fsz"><table><tbody><tr><td class="t_f" id="postmessage_56412611">
+刃7000p用户路过，买回来，换过全部rgb风扇（原装双滚珠AVC底噪很吵），矿难时候买了块联想原厂3070，内存插满刷bios稳3200mhz，加了块2t的长江nvme，加了垃圾FLR全电口万兆，感觉再折腾还主板就很麻烦了，5800目前性能还是能打，玩玩3a都能稳，再往上就不是这垃圾拆卡机能继续上的了</td></tr></tbody></table>
+
+</div><div id="comment_56412611" class="cm cmlist">
+</div></div></div><a class="fastre" href="forum.php?mod=post&amp;action=reply&amp;fid=146&amp;tid=2661810&amp;repquote=56412611&amp;extra=page%3D1&amp;page=1">回复</a></td></tr></tbody></table></div><div id="post_56412711"><table class="plhin"><tbody><tr>
+<td class="pls"><div class="pls cl favatar"><div class="pi"><div class="authi"><a href="space-uid-201594.html" class="xw1">maocai</a>
+</div></div><p><em><a href="home.php?mod=spacecp&amp;ac=usergroup&amp;gid=38">天使</a></em></p></div></td>
+<td class="plc"><div class="pi"><div class="pti"><div class="authi"><em id="authorposton56412711">发表于 2024-12-31 09:34</em><a href="forum.php?mod=viewthread&amp;tid=2661810&amp;page=1&amp;authorid=201594">只看该作者</a></div></div><strong>
+<a href="forum.php?mod=redirect&amp;goto=findpost&amp;ptid=2661810&amp;pid=56412711" id="postnum56412711">
+<em>22</em><sup>#</sup></a>
+</strong></div>
+<div class="pct"><div class="pcb"><div class="t_fsz"><table><tbody><tr><td class="t_f" id="postmessage_56412711">
+我觉着买杜邦线自己插就行<img src="static/image/smiley/diy/lovely.gif" smilieid="388" alt=""></td></tr></tbody></table>
+
+</div><div id="comment_56412711" class="cm cmlist">
+</div></div></div><a class="fastre" href="forum.php?mod=post&amp;action=reply&amp;fid=146&amp;tid=2661810&amp;repquote=56412711&amp;extra=page%3D1&amp;page=1">回复</a></td></tr></tbody></table></div><div id="post_56412948"><table class="plhin"><tbody><tr>
+<td class="pls"><div class="pls cl favatar"><div class="pi"><div class="authi"><a href="space-uid-240423.html" class="xw1">end666666</a>
+</div></div><p><em><a href="home.php?mod=spacecp&amp;ac=usergroup&amp;gid=43">主天使</a></em></p></div></td>
+<td class="plc"><div class="pi"><div class="pti"><div class="authi"><em id="authorposton56412948">发表于 2024-12-31 09:59</em><a href="forum.php?mod=viewthread&amp;tid=2661810&amp;page=1&amp;authorid=240423">只看该作者</a></div></div><strong>
+<a href="forum.php?mod=redirect&amp;goto=findpost&amp;ptid=2661810&amp;pid=56412948" id="postnum56412948">
+<em>23</em><sup>#</sup></a>
+</strong></div>
+<div class="pct"><div class="pcb"><div class="t_fsz"><table><tbody><tr><td class="t_f" id="postmessage_56412948">
+品牌机确实折腾，但是有的品牌机机箱无论是板材厚度还是外观找不到平替，比方说我比较喜欢惠普的GEN8 NAS机箱，还有惠普暗影精灵45L的大机箱</td></tr></tbody></table>
+
+</div><div id="comment_56412948" class="cm cmlist">
+</div></div></div><a class="fastre" href="forum.php?mod=post&amp;action=reply&amp;fid=146&amp;tid=2661810&amp;repquote=56412948&amp;extra=page%3D1&amp;page=1">回复</a></td></tr></tbody></table></div><div id="post_56413484"><table class="plhin"><tbody><tr>
+<td class="pls"><div class="pls cl favatar"><div class="pi"><div class="authi"><a href="space-uid-186939.html" class="xw1">dssauska</a>
+</div></div><p><em><a href="home.php?mod=spacecp&amp;ac=usergroup&amp;gid=42">力天使</a></em></p></div></td>
+<td class="plc"><div class="pi"><div class="pti"><div class="authi"><em id="authorposton56413484">发表于 2024-12-31 10:51</em><a href="forum.php?mod=viewthread&amp;tid=2661810&amp;page=1&amp;authorid=186939">只看该作者</a></div></div><strong>
+<a href="forum.php?mod=redirect&amp;goto=findpost&amp;ptid=2661810&amp;pid=56413484" id="postnum56413484">
+<em>24</em><sup>#</sup></a>
+</strong></div>
+<div class="pct"><div class="pcb"><div class="t_fsz"><table><tbody><tr><td class="t_f" id="postmessage_56413484">
+我去 故意恶心人啊 <br>
+不过之前笔记本也有白名单限制 换个网卡都不让</td></tr></tbody></table>
+
+</div><div id="comment_56413484" class="cm cmlist">
+</div></div></div><a class="fastre" href="forum.php?mod=post&amp;action=reply&amp;fid=146&amp;tid=2661810&amp;repquote=56413484&amp;extra=page%3D1&amp;page=1">回复</a></td></tr></tbody></table></div><div id="post_56413637"><table class="plhin"><tbody><tr>
+<td class="pls"><div class="pls cl favatar"><div class="pi"><div class="authi"><a href="space-uid-10341.html" class="xw1">flymop</a>
+</div></div><p><em><a href="home.php?mod=spacecp&amp;ac=usergroup&amp;gid=41">能天使</a></em></p></div></td>
+<td class="plc"><div class="pi"><div class="pti"><div class="authi"><em id="authorposton56413637">发表于 2024-12-31 11:04</em><a href="forum.php?mod=viewthread&amp;tid=2661810&amp;page=1&amp;authorid=10341">只看该作者</a></div></div><strong>
+<a href="forum.php?mod=redirect&amp;goto=findpost&amp;ptid=2661810&amp;pid=56413637" id="postnum56413637">
+<em>25</em><sup>#</sup></a>
+</strong></div>
+<div class="pct"><div class="pcb"><div class="t_fsz"><table><tbody><tr><td class="t_f" id="postmessage_56413637">
+<div class="quote"><blockquote><font><a href="https://www.chiphell.com/forum.php?mod=redirect&amp;goto=findpost&amp;pid=56409413&amp;ptid=2661810"><font color="#999999">gbawrc 发表于 2024-12-30 15:50</font></a></font><br>
+买这么多转接线的钱，直接换个机箱得了</blockquote></div><br>
+想省钱的话，直接退线重做插头就行</td></tr></tbody></table>
+
+</div><div id="comment_56413637" class="cm cmlist">
+</div></div></div><a class="fastre" href="forum.php?mod=post&amp;action=reply&amp;fid=146&amp;tid=2661810&amp;repquote=56413637&amp;extra=page%3D1&amp;page=1">回复</a></td></tr></tbody></table></div><div id="post_56413774"><table class="plhin"><tbody><tr>
+<td class="pls"><div class="pls cl favatar"><div class="pi"><div class="authi"><a href="space-uid-17289.html" class="xw1">delightful</a>
+</div></div><p><em><a href="home.php?mod=spacecp&amp;ac=usergroup&amp;gid=43">主天使</a></em></p></div></td>
+<td class="plc"><div class="pi"><div class="pti"><div class="authi"><em id="authorposton56413774">发表于 2024-12-31 11:15</em><a href="forum.php?mod=viewthread&amp;tid=2661810&amp;page=1&amp;authorid=17289">只看该作者</a></div></div><strong>
+<a href="forum.php?mod=redirect&amp;goto=findpost&amp;ptid=2661810&amp;pid=56413774" id="postnum56413774">
+<em>26</em><sup>#</sup></a>
+</strong></div>
+<div class="pct"><div class="pcb"><div class="t_fsz"><table><tbody><tr><td class="t_f" id="postmessage_56413774">
+本坛也有回复后可见功能吗？以前都不知道 </td></tr></tbody></table>
+
+</div><div id="comment_56413774" class="cm cmlist">
+</div></div></div><a class="fastre" href="forum.php?mod=post&amp;action=reply&amp;fid=146&amp;tid=2661810&amp;repquote=56413774&amp;extra=page%3D1&amp;page=1">回复</a></td></tr></tbody></table></div><div id="post_56413855"><table class="plhin"><tbody><tr>
+<td class="pls"><div class="pls cl favatar"><div class="pi"><div class="authi"><a href="space-uid-43502.html" class="xw1">Sagitar2009</a>
+</div></div><p><em><a href="home.php?mod=spacecp&amp;ac=usergroup&amp;gid=48">小恶魔</a></em></p></div></td>
+<td class="plc"><div class="pi"><div class="pti"><div class="authi"><em id="authorposton56413855">发表于 2024-12-31 11:23</em><a href="forum.php?mod=viewthread&amp;tid=2661810&amp;page=1&amp;authorid=43502">只看该作者</a></div></div><strong>
+<a href="forum.php?mod=redirect&amp;goto=findpost&amp;ptid=2661810&amp;pid=56413855" id="postnum56413855">
+<em>27</em><sup>#</sup></a>
+</strong></div>
+<div class="pct"><div class="pcb"><div class="t_fsz"><table><tbody><tr><td class="t_f" id="postmessage_56413855">
+品牌机的线很奇怪的，不过我还是改了照常用</td></tr></tbody></table>
+
+</div><div id="comment_56413855" class="cm cmlist">
+</div></div></div><a class="fastre" href="forum.php?mod=post&amp;action=reply&amp;fid=146&amp;tid=2661810&amp;repquote=56413855&amp;extra=page%3D1&amp;page=1">回复</a></td></tr></tbody></table></div><div id="post_56413911"><table class="plhin"><tbody><tr>
+<td class="pls"><div class="pls cl favatar"><div class="pi"><div class="authi"><a href="space-uid-17559.html" class="xw1">chdd</a>
+</div></div><p><em><a href="home.php?mod=spacecp&amp;ac=usergroup&amp;gid=40">权天使</a></em></p></div></td>
+<td class="plc"><div class="pi"><div class="pti"><div class="authi"><em id="authorposton56413911">发表于 2024-12-31 11:29</em><a href="forum.php?mod=viewthread&amp;tid=2661810&amp;page=1&amp;authorid=17559">只看该作者</a></div></div><strong>
+<a href="forum.php?mod=redirect&amp;goto=findpost&amp;ptid=2661810&amp;pid=56413911" id="postnum56413911">
+<em>28</em><sup>#</sup></a>
+</strong></div>
+<div class="pct"><div class="pcb"><div class="t_fsz"><table><tbody><tr><td class="t_f" id="postmessage_56413911">
+2022年2月初花费5K1购买的刃7000k拆卡机（12700f版本），最新bios停留在了去年3月份，唉，现在早已更换</td></tr></tbody></table>
+
+</div><div id="comment_56413911" class="cm cmlist">
+</div></div></div><a class="fastre" href="forum.php?mod=post&amp;action=reply&amp;fid=146&amp;tid=2661810&amp;repquote=56413911&amp;extra=page%3D1&amp;page=1">回复</a></td></tr></tbody></table></div><div id="post_56415978"><table class="plhin"><tbody><tr>
+<td class="pls"><div class="pls cl favatar"><div class="pi"><div class="authi"><a href="space-uid-321262.html" class="xw1">ouqihang</a>
+</div></div><p><em><a href="home.php?mod=spacecp&amp;ac=usergroup&amp;gid=41">能天使</a></em></p></div></td>
+<td class="plc"><div class="pi"><div class="pti"><div class="authi"><em id="authorposton56415978">发表于 2024-12-31 16:30</em><a href="forum.php?mod=viewthread&amp;tid=2661810&amp;page=1&amp;authorid=321262">只看该作者</a></div></div><strong>
+<a href="forum.php?mod=redirect&amp;goto=findpost&amp;ptid=2661810&amp;pid=56415978" id="postnum56415978">
+<em>29</em><sup>#</sup></a>
+</strong></div>
+<div class="pct"><div class="pcb"><div class="t_fsz"><table><tbody><tr><td class="t_f" id="postmessage_56415978">
+很多机器前置接口做在主板上，不能换通用主板。</td></tr></tbody></table>
+
+</div><div id="comment_56415978" class="cm cmlist">
+</div></div></div><a class="fastre" href="forum.php?mod=post&amp;action=reply&amp;fid=146&amp;tid=2661810&amp;repquote=56415978&amp;extra=page%3D1&amp;page=1">回复</a></td></tr></tbody></table></div><div id="post_56416739"><table class="plhin"><tbody><tr>
+<td class="pls"><div class="pls cl favatar"><div class="pi"><div class="authi"><a href="space-uid-386392.html" class="xw1">talaying</a>
+</div></div><p><em><a href="home.php?mod=spacecp&amp;ac=usergroup&amp;gid=39">大天使</a></em></p></div></td>
+<td class="plc"><div class="pi"><div class="pti"><div class="authi"><em id="authorposton56416739">发表于 2024-12-31 19:07</em><a href="forum.php?mod=viewthread&amp;tid=2661810&amp;page=1&amp;authorid=386392">只看该作者</a></div></div><strong>
+<a href="forum.php?mod=redirect&amp;goto=findpost&amp;ptid=2661810&amp;pid=56416739" id="postnum56416739">
+<em>30</em><sup>#</sup></a>
+</strong></div>
+<div class="pct"><div class="pcb"><div class="t_fsz"><table><tbody><tr><td class="t_f" id="postmessage_56416739">
+联想接口，改线最好</td></tr></tbody></table>
+
+</div><div id="comment_56416739" class="cm cmlist">
+</div></div></div><a class="fastre" href="forum.php?mod=post&amp;action=reply&amp;fid=146&amp;tid=2661810&amp;repquote=56416739&amp;extra=page%3D1&amp;page=1">回复</a></td></tr></tbody></table></div></div><div class="pg"><strong>1</strong><a href="forum.php?mod=viewthread&amp;tid=2661810&amp;extra=page%3D1&amp;page=2">2</a><a href="forum.php?mod=viewthread&amp;tid=2661810&amp;extra=page%3D1&amp;page=3">3</a><a href="forum.php?mod=viewthread&amp;tid=2661810&amp;extra=page%3D1&amp;page=4">4</a><label><span title="共 4 页"> / 4 页</span></label><a href="forum.php?mod=viewthread&amp;tid=2661810&amp;extra=page%3D1&amp;page=2" class="nxt">下一页</a></div></div></div></body></html>

@@ -28,7 +28,7 @@ describe("parseThreadDetail", () => {
     expect(first.avatar).toBe("https://www.chiphell.com/data/avatar/000/00/00/02_avatar_middle.jpg");
     const pics = images(first);
     expect(pics).toHaveLength(3);
-    expect(pics[0]).toEqual({ kind: "image", src: "https://static.chiphell.com/forum/202003/03/201535pfhqmhsqt1z3sqzj.png", name: "未标题-1.png" });
+    expect(pics[0]).toEqual({ kind: "image", src: "https://static.chiphell.com/forum/202003/03/201535pfhqmhsqt1z3sqzj.png", name: "未标题-1.png", width: 230, size: "8 KB" });
     expect(texts(first)[0]).toContain("插入方法:");
   });
 
@@ -112,17 +112,18 @@ describe("parsePage", () => {
 
   it("detects a login wall before route parsing", () => {
     const page = parsePage(html('<div id="messagetext"><p>您需要先登录才能继续本操作</p></div>'), "https://www.chiphell.com/forum-283-1.html");
-    expect(page).toEqual({ kind: "notice", reason: "login-required", message: "您需要先登录才能继续本操作" });
+    expect(page).toEqual({ guest: false, unread: 0, kind: "message", reason: "login-required", message: "您需要先登录才能继续本操作" });
   });
 
-  it("passes other Discuz messages through verbatim", () => {
+  it("preserves the search limit text and extracts its actual wait time", () => {
     const page = parsePage(html('<div id="messagetext"><p>抱歉，您在 15 秒内只能进行一次搜索</p></div>'), "https://www.chiphell.com/search.php?mod=forum");
-    expect(page).toEqual({ kind: "notice", reason: "message", message: "抱歉，您在 15 秒内只能进行一次搜索" });
+    expect(page).toEqual({ guest: false, unread: 0, kind: "message", reason: "search-flood", seconds: 15,
+      requestedUrl: "https://www.chiphell.com/search.php?mod=forum", keyword: "", message: "抱歉，您在 15 秒内只能进行一次搜索" });
   });
 
-  it("reports unsupported routes as a notice", () => {
-    expect(parsePage(html("<p>x</p>"), "https://www.chiphell.com/space-uid-2.html")).toEqual({
-      kind: "notice", reason: "unsupported", message: "该内容在此模式下不可用"
+  it("keeps the profile body even without a standard container", () => {
+    expect(parsePage(html("<p>x</p>"), "https://www.chiphell.com/space-uid-2.html")).toMatchObject({
+      kind: "space", fields: [{ label: "", value: "x" }]
     });
   });
 

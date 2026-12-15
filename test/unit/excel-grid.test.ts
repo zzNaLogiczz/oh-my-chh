@@ -24,24 +24,26 @@ describe("cell addressing", () => {
 });
 
 describe("forum grids", () => {
-  it("lays out the forum index with a merged title, header and category rows", () => {
+  it("lays out quick access followed by green category headers and formatted counts", () => {
     const grid = forumIndexGrid(forumIndex);
-    expect(grid.columns).toHaveLength(6);
-    expect(texts(grid.rows[1])).toEqual(["版块", "今日", "主题", "帖子", "最后发表", "最后发表人"]);
-    expect(grid.merges).toContainEqual({ r1: 0, c1: 0, r2: 0, c2: 5 });
-    const group = grid.rows.findIndex((row) => row.cells[0]?.text === "我收藏的版块");
-    expect(group).toBeGreaterThan(2);
-    expect(grid.merges).toContainEqual({ r1: group, c1: 0, r2: group, c2: 5 });
-    expect(grid.rows[group + 1].url).toBe("https://www.chiphell.com/forum-312-1.html");
-    expect(grid.rows[group + 1].cells[1]).toMatchObject({ text: "3963", style: { hAlign: "right" } });
-    expect(grid.frozenRows).toBe(2);
+    expect(grid.columns).toHaveLength(15);
+    expect(grid.rows[0].cells[0]?.text).toBe("快速访问");
+    expect(texts(grid.rows[8])).toEqual(["我收藏的版块", "今日", "主题", "帖子", "最后发表"]);
+    expect(grid.rows[8].cells.every((cell) => cell?.style?.fill === "#dce9e1")).toBe(true);
+    expect(grid.rows[9].url).toBe("https://www.chiphell.com/forum-312-1.html");
+    expect(grid.rows[9].cells[1]).toMatchObject({ text: "3,963", style: { hAlign: "right" } });
+    expect(grid.rows[9].cells[4]).toMatchObject({ text: "2026-10-21 17:19", tip: "sagittarius11" });
+    expect(grid.frozenRows).toBe(0);
+    expect(grid.merges).toEqual([]);
   });
 
-  it("highlights pinned threads in the thread list", () => {
+  it("groups the pinned threads under the first-row headers", () => {
     const grid = threadListGrid(threadList);
-    expect(texts(grid.rows[1])).toEqual(["标题", "作者", "发表时间", "回复", "查看", "最后回复", "回复人"]);
-    expect(grid.rows[0].cells[0]?.text).toBe("大恶魔的Blog");
-    expect(grid.rows[2].cells[0]?.style?.fill).toBe("#fff2cc");
+    expect(texts(grid.rows[0])).toEqual(["分类", "标题", "作者", "发表", "回复", "查看", "最后回复", "最后发表"]);
+    expect(grid.frozenRows).toBe(1);
+    expect(grid.outline?.groups).toEqual([{ start: 1, end: 6, collapsed: true }]);
+    expect(grid.rows[7].cells[1]?.text).toBe("置顶主题（6 条）");
+    expect(grid.rows.slice(1, 7).map((row) => row.key)).toEqual(threadList.threads.filter((t) => t.pinned).map((t) => t.tid));
     const normal = grid.rows.find((row) => row.key === "2260366")!;
     expect(normal.cells[0]?.style?.fill).toBeUndefined();
     expect(normal.url).toBe("https://www.chiphell.com/thread-2260366-1-1.html");
@@ -49,19 +51,27 @@ describe("forum grids", () => {
 
   it("summarizes each floor and flags the comment cell", () => {
     const grid = threadDetailGrid(detail);
-    expect(texts(grid.rows[1])).toEqual(["楼层", "作者", "摘要", "时间"]);
-    const first = grid.rows[2];
+    expect(texts(grid.rows[2])).toEqual(["楼层", "作者", "内容", "图片", "评分", "点评", "时间"]);
+    expect(grid.rows[2].cells.every((cell) => cell?.filter)).toBe(true);
+    expect(grid.merges).toEqual([{ r1: 0, c1: 0, r2: 0, c2: 6 }]);
+    expect(grid.frozenRows).toBe(3);
+    const first = grid.rows[3];
     expect(first.key).toBe(detail.posts[0].pid);
     expect(first.cells[2]?.comment).toBe(true);
-    expect(first.cells[2]?.text.length).toBeLessThanOrEqual(41);
+    expect(first.cells[2]?.text).toBe(first.cells[2]!.formula!.slice(0, 120) + "…");
+    expect(first.cells[2]!.formula!.length).toBeGreaterThan(120);
+    expect(first.cells[3]?.text).toBe("8");
     expect(first.cells[2]?.text.startsWith("前段时间")).toBe(true);
   });
 
   it("lists search results", () => {
     const grid = searchGrid(search);
-    expect(texts(grid.rows[1])).toEqual(["标题", "版块", "作者", "时间", "回复", "查看"]);
+    expect(texts(grid.rows[2])).toEqual(["标题", "版块", "作者", "发表", "回复", "查看", "摘要"]);
     expect(grid.rows[0].cells[0]?.text).toContain("5090");
-    expect(grid.rows[2].cells[0]?.text).toBe("5090D的Strata推理速度问题");
+    expect(grid.rows[1].cells[0]?.text).toContain("约 500 个结果");
+    expect(grid.rows[3].cells[0]?.text).toBe("5090D的Strata推理速度问题");
+    expect(grid.rows[3].cells[6]?.text).toContain("内存加到128G");
+    expect(grid.rows[3].cells[6]?.style).toMatchObject({ italic: true, color: "#7f7f7f" });
   });
 });
 
@@ -90,15 +100,16 @@ describe("renderGrid", () => {
     const handlers = { onSelect: vi.fn(), onActivate: vi.fn(), onNearEnd: vi.fn() };
     renderGrid(host, grid, handlers);
 
-    const cell = host.querySelector<HTMLElement>('[data-r="2"][data-c="0"]')!;
+    const r = grid.rows.findIndex((row) => row.key === "2260366");
+    const cell = host.querySelector<HTMLElement>(`[data-r="${r}"][data-c="0"]`)!;
     cell.click();
-    expect(handlers.onSelect).toHaveBeenCalledWith(2, 0, grid.rows[2].cells[0]);
+    expect(handlers.onSelect).toHaveBeenCalledWith(r, 0, grid.rows[r].cells[0]);
     expect(cell.classList.contains("xl-sel")).toBe(true);
 
     host.dispatchEvent(new KeyboardEvent("keydown", { key: "Enter", bubbles: true }));
-    expect(handlers.onActivate).toHaveBeenCalledWith(grid.rows[2], grid.rows[2].cells[0]);
+    expect(handlers.onActivate).toHaveBeenCalledWith(grid.rows[r], grid.rows[r].cells[0]);
 
-    host.querySelector<HTMLElement>('[data-r="1"][data-c="0"]')!.click();
+    host.querySelector<HTMLElement>('[data-r="0"][data-c="0"]')!.click();
     handlers.onActivate.mockClear();
     host.dispatchEvent(new KeyboardEvent("keydown", { key: "Enter", bubbles: true }));
     expect(handlers.onActivate).not.toHaveBeenCalled();
@@ -106,13 +117,18 @@ describe("renderGrid", () => {
 
   it("moves the selection with arrow keys, landing on a merge master inside merged ranges", () => {
     const host = document.createElement("div");
-    const grid = forumIndexGrid(forumIndex);
+    // M2 首页取消合并，这里独立构造两处跨度，继续覆盖主格定位。
+    const grid = {
+      columns: Array(6).fill({ width: 100 }), frozenRows: 2, frozenCols: 0,
+      rows: ["标题", "表头", "分类", "版块"].map((text) => ({ cells: [{ text }] })),
+      merges: [0, 2].map((r) => ({ r1: r, c1: 0, r2: r, c2: 5 }))
+    };
     const handlers = { onSelect: vi.fn(), onActivate: vi.fn(), onNearEnd: vi.fn() };
     renderGrid(host, grid, handlers);
     expect(host.querySelector<HTMLTableCellElement>('[data-r="0"][data-c="0"]')!.colSpan).toBe(6);
     expect(host.querySelector('[data-r="0"][data-c="1"]')).toBeNull();
     // 分类行跨列合并：从它上一行的 B 列向下进入合并区域时选中其主格（A 列）
-    const group = grid.rows.findIndex((row) => row.cells[0]?.text === "我收藏的版块");
+    const group = grid.rows.findIndex((row) => row.cells[0]?.text === "分类");
     host.querySelector<HTMLElement>(`[data-r="${group - 1}"][data-c="1"]`)!.click();
     host.dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowDown", bubbles: true }));
     expect(handlers.onSelect).toHaveBeenLastCalledWith(group, 0, grid.rows[group].cells[0]);
@@ -147,10 +163,10 @@ describe("renderShell", () => {
     const root = document.createElement("div");
     const onSheetSelect = vi.fn();
     const shell = renderShell(root, {
-      title: "工作簿1.xlsx - Excel", onRibbonTab: vi.fn(), onFileCommand: vi.fn(), onImagesToggle: vi.fn(), onSheetSelect
+      title: "工作簿1.xlsx", onRibbonTab: vi.fn(), onFileCommand: vi.fn(), onImagesToggle: vi.fn(), onSheetSelect
     });
-    shell.setTitle("Q4.xlsx - Excel");
-    expect(root.querySelector(".xl-title")!.textContent).toBe("Q4.xlsx - Excel");
+    shell.setTitle("Q4.xlsx");
+    expect(root.querySelector(".xl-title")!.textContent).toBe("Q4.xlsx");
     shell.setSheets(["对账明细", "Sheet2"], 1);
     const tabs = root.querySelectorAll<HTMLElement>(".xl-sheet-tab");
     expect([...tabs].map((t) => t.textContent)).toEqual(["对账明细", "Sheet2"]);
@@ -159,13 +175,12 @@ describe("renderShell", () => {
     expect(onSheetSelect).toHaveBeenCalledWith(0);
   });
 
-  it("opens the File menu and forwards commands", () => {
+  it("opens Backstage on the information page", () => {
     const root = document.createElement("div");
     const onFileCommand = vi.fn();
     renderShell(root, { title: "t", onRibbonTab: vi.fn(), onFileCommand, onImagesToggle: vi.fn(), onSheetSelect: vi.fn() });
     root.querySelector<HTMLElement>('[data-tab="file"]')!.click();
-    root.querySelector<HTMLElement>('[data-command="open-original"]')!.click();
-    expect(onFileCommand).toHaveBeenCalledWith("open-original");
+    expect(onFileCommand).toHaveBeenCalledWith("info");
   });
 
   it("exposes the show-images toggle on the View tab", () => {
@@ -174,6 +189,7 @@ describe("renderShell", () => {
     const onImagesToggle = vi.fn();
     const shell = renderShell(root, { title: "t", onRibbonTab: vi.fn(), onFileCommand: vi.fn(), onImagesToggle, onSheetSelect: vi.fn() });
     shell.setImagesChecked(true);
+    shell.setActiveTab("view");
     const box = root.querySelector<HTMLInputElement>("#xl-show-images")!;
     expect(box.checked).toBe(true);
     box.click();

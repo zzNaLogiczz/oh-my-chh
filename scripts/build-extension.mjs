@@ -13,7 +13,7 @@ async function copyFile(from, to) {
   await cp(join(projectRoot, from), to, { recursive: true });
 }
 
-/** 单入口打包：content script 必须是自包含的经典脚本（iife），扩展页面用 ES module */
+/** content script 必须是自包含的经典脚本（iife），扩展页面用 ES module */
 async function bundle(input, output, format, name) {
   await build({
     configFile: false,
@@ -26,7 +26,7 @@ async function bundle(input, output, format, name) {
       sourcemap,
       minify: true,
       rollupOptions: {
-        input: join(projectRoot, input),
+        input: typeof input === "string" ? join(projectRoot, input) : input,
         output: { format, name, entryFileNames: output, assetFileNames: "assets/[name]-[hash][extname]" }
       }
     }
@@ -36,12 +36,15 @@ async function bundle(input, output, format, name) {
 await rm(dist, { recursive: true, force: true });
 // 内容脚本：document_start 读取皮肤，Excel 皮肤接管整页
 await bundle("src/platform/bootstrap.ts", "content/main.js", "iife", "OhMyChhContent");
+await bundle("src/platform/excel-start.ts", "content/excel-start.js", "iife", "OhMyChhExcelStart");
+await bundle("src/platform/skin-worker.ts", "skin-worker.js", "iife", "OhMyChhSkinWorker");
 // 工具栏弹窗：皮肤选择 + 当前皮肤的设置
 await bundle("src/preferences/popup/popup.ts", "popup/popup.js", "es");
-// Excel 皮肤：全屏 iframe 应用（扩展源页面，渲染论坛视图与老板键工作簿）
-await bundle("src/remake/excel/app/main.ts", "excel/app.js", "es");
-// Excel 皮肤：工作簿导入页，exceljs 只进这个包，不进 content script
-await bundle("src/remake/excel/options/options-main.ts", "excel/options.js", "es");
+// 共用导入模块，ExcelJS 只在打开设置页或用户选定文件后加载。
+await bundle({
+  app: join(projectRoot, "src/remake/excel/app/main.ts"),
+  options: join(projectRoot, "src/remake/excel/options/options-main.ts")
+}, "excel/[name].js", "es");
 
 await copyFile("manifest.json", join(dist, "manifest.json"));
 await copyFile("icons", join(dist, "icons"));
@@ -49,7 +52,11 @@ await copyFile("src/platform/preflight.css", join(dist, "content/preflight.css")
 await copyFile("src/preferences/popup/index.html", join(dist, "popup/index.html"));
 await copyFile("src/preferences/popup/popup.css", join(dist, "popup/popup.css"));
 await copyFile("src/remake/excel/app/app.html", join(dist, "excel/app.html"));
-await copyFile("src/remake/excel/app/app.css", join(dist, "excel/app.css"));
+// 合成单个样式文件，避免首屏再请求各组件的样式。
+const appStyles = await Promise.all(["app", "grid", "reader", "picture", "overlays", "backstage"].map(
+  (name) => readFile(join(projectRoot, "src/remake/excel/app", name + ".css"), "utf8")
+));
+await writeFile(join(dist, "excel/app.css"), appStyles.join("\n"));
 await copyFile("src/remake/excel/options/options.html", join(dist, "excel/options.html"));
 await copyFile("src/remake/excel/options/options.css", join(dist, "excel/options.css"));
 

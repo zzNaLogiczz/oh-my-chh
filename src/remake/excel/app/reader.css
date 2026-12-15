@@ -1,0 +1,150 @@
+/* ---------- 批注窗格（帖子：普通视图） ---------- */
+.split { touch-action: none; width: 5px; flex: none; cursor: col-resize; background: #f3f2f1; border-left: 1px solid #d4d4d4; border-right: 1px solid #e1dfdd; position: relative; }
+.split:hover, .split.is-drag { background: #c6e0cf; }
+.split::after { content: ""; position: absolute; left: 1px; top: 50%; width: 1px; height: 24px; margin-top: -12px; border-left: 1px dotted #8a8886; }
+.xl-comments { min-width: min(220px, 70%); max-width: 70%; flex: none; display: flex; flex-direction: column; background: #faf9f8; }
+.cp-head { flex: none; display: flex; align-items: center; gap: 8px; height: 38px; padding: 0 8px 0 14px; border-bottom: 1px solid #e1dfdd; background: #fff; }
+.cp-head h2 { margin: 0; font-size: 14px; font-weight: 600; }
+.cp-head .cp-meta { color: var(--ink-2); font-size: 12px; }
+.cp-head .cp-sp { flex: 1; }
+.cp-head .cp-hb { height: 26px; display: flex; align-items: center; gap: 4px; padding: 0 6px; border-radius: 3px; color: #323130; }
+.cp-head .cp-hb:hover { background: var(--chrome); }
+.cp-head .cp-hb.is-on { background: #d2e6d9; }
+.cp-list { min-height: 0; flex: 1; overflow: auto; padding: 10px 12px 24px; position: relative; scroll-behavior: auto; }
+.cp-more { text-align: center; color: var(--ink-2); padding: 10px 0 4px; font-size: 12px; }
+.cp-foot { flex: none; padding: 8px 12px 10px; border-top: 1px solid #e1dfdd; background: #faf9f8; }
+
+.cc { position: relative; margin-bottom: 8px; padding: 10px 12px 10px; background: #fff; border: 1px solid #e1dfdd; border-radius: 4px; }
+.cc:hover { border-color: #c8c6c4; }
+.cc.is-current { border-color: var(--g); box-shadow: 0 0 0 1px var(--g); }
+.xl-card-head { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
+.av { width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; color: #fff; font-size: 12px; font-weight: 600; flex: none; }
+.av.is-sm { width: 20px; height: 20px; font-size: 12px; }
+.xl-card-author { font-weight: 600; font-size: 12px; }
+.cc-floor { color: var(--ink-2); font-size: 12px; }
+.xl-card-time { margin-left: auto; color: var(--ink-2); font-size: 12px; }
+.xl-card-more { width: 24px; height: 22px; display: grid; place-items: center; border-radius: 3px; color: var(--ink-2); }
+.xl-card-more:hover { background: var(--chrome); }
+.rd { font: 14px/1.72 var(--ui-font); color: #252423; overflow-wrap: anywhere; }
+.rd p { margin: 0 0 6px; white-space: pre-wrap; }
+.rd a { color: var(--link); text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }
+.rd .muted { color: var(--ink-2); }
+.rd-quote { margin: 4px 0 8px; padding: 6px 10px; background: #f5f5f5; border-radius: 3px; color: #484644; font-size: 13px; line-height: 1.6; white-space: pre-wrap; }
+.rd-quote strong { display: block; font-size: 12px; color: #605e5c; font-weight: 600; margin-bottom: 2px; }
+.rd-code { margin: 4px 0 8px; padding: 8px 10px; background: #f8f8f8; border: 1px solid #e1dfdd; font: 12px/1.55 Consolas, "SF Mono", Menlo, monospace; white-space: pre; overflow: auto; }
+.rd-hide { margin: 6px 0; padding: 8px 10px; border: 1px dashed #c8c6c4; color: var(--ink-2); }
+.rd-table { margin: 6px 0 10px; }
+.rd-table .tw { overflow: auto; max-height: 320px; border: 1px solid #c8c6c4; }
+.rd-table table { border-collapse: collapse; font: 13px/18px var(--cell-font); width: max-content; min-width: 100%; }
+.rd-table th { background: var(--head); color: #605e5c; font: 12px var(--ui-font); padding: 1px 6px; border: 1px solid #d4d4d4; position: sticky; top: 0; z-index: 1; }
+.rd-table td { padding: 2px 8px; border: 1px solid #e1e1e1; white-space: nowrap; }
+.rd-table td.rn { background: var(--head); color: #605e5c; font: 12px var(--ui-font); text-align: center; padding: 2px 4px; }
+.rd-table tr.h td:not(.rn) { font-weight: 700; background: #dce9e1; }
+.rd-table .ta { display: flex; align-items: center; gap: 10px; margin-top: 5px; font-size: 12px; color: var(--ink-2); }
+.rd-table .ta button { display: flex; align-items: center; gap: 4px; color: var(--g-dark); font-weight: 600; cursor: pointer; }
+.rd-table .ta button:hover { text-decoration: underline; }
+.rd-video { display: flex; align-items: center; gap: 10px; margin: 6px 0 8px; padding: 8px 10px; border: 1px solid #e1dfdd; border-radius: 3px; background: #fff; }
+.rd-video .xi { color: var(--g); width: 22px; height: 22px; }
+.rd-video .v-t { flex: 1; }
+.rd-video button { color: var(--link); text-decoration: underline; cursor: pointer; }
+.rd-att { display: flex; align-items: center; gap: 6px; padding: 2px 0; font-size: 12px; color: #323130; }
+.rd-att .xi { color: #605e5c; }
+.rd-sec { margin-top: 8px; padding-top: 7px; border-top: 1px solid #edebe9; font-size: 12px; }
+.rd-sec > summary { list-style: none; display: flex; align-items: center; gap: 6px; color: #484644; cursor: pointer; }
+.rd-sec > summary::-webkit-details-marker { display: none; }
+.rd-sec > summary .xi { color: var(--ink-2); }
+.rd-sec[open] > summary .xi { transform: rotate(180deg); }
+.rd-sec .k { color: var(--ink-2); }
+.rd-sec .v { color: #a80000; font-weight: 600; }
+.rate-t { margin-top: 6px; border-collapse: collapse; width: 100%; font-size: 12px; }
+.rate-t th { text-align: left; font-weight: 600; color: #605e5c; padding: 3px 6px; border-bottom: 1px solid #e1dfdd; background: #faf9f8; }
+.rate-t td { padding: 3px 6px; border-bottom: 1px solid #f3f2f1; }
+.rate-t td.n { color: #a80000; text-align: right; font-variant-numeric: tabular-nums; }
+.dp { margin-top: 8px; padding-top: 6px; border-top: 1px solid #edebe9; }
+.dp-item { display: grid; grid-template-columns: 20px 1fr; gap: 2px 8px; padding: 5px 0; }
+.dp-item .dp-h { display: flex; gap: 8px; font-size: 12px; }
+.dp-item .dp-h strong { font-weight: 600; }
+.dp-item .dp-h span { color: var(--ink-2); }
+.dp-item .dp-b { grid-column: 2; font-size: 13px; line-height: 1.55; }
+.dp-label { font-size: 12px; color: var(--ink-2); margin-bottom: 2px; }
+.xl-reply-stub { display: none; width: 100%; height: 28px; margin-top: 8px; padding: 0 9px; text-align: left; color: #8a8886; background: #fff; border: 1px solid #c8c6c4; border-radius: 4px; cursor: text; }
+.xl-reply-stub:hover { border-color: var(--g); }
+.xl-card.is-current .xl-reply-stub { display: block; }
+.xl-card.is-replying .xl-reply-stub { display: none; }
+
+/* ---------- 页面布局视图（帖子阅读） ---------- */
+.pl { flex: 1; min-width: 0; min-height: 0; position: relative; overflow: auto; background: #e6e6e6; outline: none; }
+.pl-ruler { position: sticky; top: 0; z-index: 4; height: 22px; background: #f3f3f3; border-bottom: 1px solid #d4d4d4; display: flex; justify-content: center; }
+.pl-ruler i { width: 980px; height: 100%; background: repeating-linear-gradient(90deg, transparent 0 9px, #b3b0ad 9px 10px) 0 15px / 100% 7px no-repeat, repeating-linear-gradient(90deg, transparent 0 49px, #8a8886 49px 50px) 0 11px / 100% 11px no-repeat, #fff; border-left: 58px solid #dcdcdc; border-right: 58px solid #dcdcdc; }
+.pl-page { width: 980px; margin: 18px auto; background: #fff; box-shadow: 0 0 0 1px #d0d0d0, 0 2px 6px rgba(0,0,0,.12); position: relative; }
+.pl-hf { height: 54px; display: grid; place-items: center; color: var(--ink-2); font-size: 12px; }
+.pl-hf.is-foot { height: 46px; }
+.pl-cols { display: grid; grid-template-columns: 40px repeat(8, 1fr); margin: 0 58px; border: 1px solid #d4d4d4; border-bottom: 0; background: var(--head); font-size: 12px; color: #605e5c; text-align: center; line-height: 19px; }
+.pl-cols span + span { border-left: 1px solid #d4d4d4; }
+.pl-body { margin: 0 58px; border: 1px solid #d4d4d4; padding: 0 16px 0 56px; position: relative; background: repeating-linear-gradient(transparent 0 19px, #ececec 19px 20px) 0 0 / 100% 20px, linear-gradient(90deg, #d4d4d4 0 1px, transparent 1px) 39px 0 / 100% 100% no-repeat; background-color: #fff; min-height: 400px; }
+.pl-body::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 40px; background: var(--head); border-right: 1px solid #d4d4d4; }
+.pl-post { position: relative; padding: 20px 0 20px; }
+.pl-post + .pl-post { border-top: 1px solid #bfbfbf; }
+.pl-post.is-current .pl-ph { color: var(--g-dark); }
+.pl-ph { display: flex; align-items: center; gap: 10px; height: 20px; line-height: 20px; font: 700 14px/20px var(--cell-font); margin-bottom: 0; }
+.pl-ph .fl { position: absolute; left: -56px; width: 40px; text-align: center; font: 12px/20px var(--ui-font); color: #605e5c; }
+.pl-ph .tm { font-weight: 400; color: #605e5c; font-size: 13px; }
+.pl-ph .gp { font-weight: 400; color: var(--ink-2); font-size: 12px; }
+.pl .rd { font: 15px/20px var(--cell-font); }
+.pl .rd p { margin: 0 0 20px; }
+.pl .rd-quote { line-height: 20px; margin: 0 0 20px; padding: 0 10px; background: #f4f4f4; }
+.pl .rd-table { margin: 0 0 20px; }
+.pl .rd-table .tw { max-height: none; }
+.pl .rd-table table { font-size: 14px; line-height: 19px; }
+.pl-cont { width: 980px; margin: 0 auto 30px; text-align: center; color: #605e5c; padding: 10px 0; }
+
+.pl-titleblk { padding-bottom: 0 !important; }
+.pl-title { font: 700 20px/40px var(--cell-font); }
+.pl-meta { font: 13px/20px var(--cell-font); color: #605e5c; margin-bottom: 20px; }
+.pl-post { scroll-margin-top: 40px; }
+.pl-post.is-current::before { content: ""; position: absolute; left: -57px; top: 20px; width: 3px; height: 20px; background: var(--g); }
+
+.no-pane .xl-pane-split { display: none; }
+.no-heads .pl-cols, .no-heads .pl-body::before, .no-heads .pl-ph .fl { visibility: hidden; }
+.no-grid .pl-body { background-image: none; }
+.pl-page, .pl-ruler i, .pl-cont, .pl .cp-foot { zoom: var(--z, 1); }
+.pl .cp-foot { width: 980px; margin: 0 auto 40px; padding: 0; border: 0; }
+.pl-ph .xl-card-more { margin-left: auto; }
+.xl-card-more { flex: none; }
+.xl-pane-split:focus-visible, .rd summary:focus-visible { outline: 2px solid var(--g); outline-offset: -2px; }
+.xl-comments-head .cp-meta { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.xl-comments-head :is(h2, button), .cc-floor { flex: none; white-space: nowrap; }
+.xl-card-author { overflow-wrap: anywhere; }
+.xl-card-time { text-align: right; }
+.xl-card-menu { position: absolute; right: 8px; top: 32px; z-index: 6; padding: 4px 0; background: #fff; border: 1px solid var(--chrome-3); box-shadow: 0 6px 16px rgba(0,0,0,.18); }
+.xl-card-menu button { width: 100%; display: flex; align-items: center; gap: 8px; min-height: 28px; padding: 0 16px 0 10px; text-align: left; white-space: nowrap; }
+.xl-card-menu button:hover { background: var(--chrome-2); }
+.xl-card-menu button:active { background: var(--chrome-3); }
+.rd-att button { display: inline-flex; align-items: center; gap: 6px; overflow-wrap: anywhere; color: var(--link); text-decoration: underline; cursor: pointer; }
+.rd-att small { color: var(--ink-2); font-size: 12px; flex: none; }
+.rd-att, .rd-table .ta, .rd-sec summary { flex-wrap: wrap; }
+.rd-table .ta button { min-height: 22px; }
+.dp-b { overflow-wrap: anywhere; white-space: pre-wrap; }
+
+.xl-compose { background: #fff; border: 1px solid #c8c8c8; border-radius: 4px; transition: border-color .12s, box-shadow .12s; }
+.xl-compose.is-inline { margin-top: 6px; }
+.xl-compose:focus-within { border-color: var(--xl-green); box-shadow: 0 0 0 1px var(--xl-green); }
+.xl-compose textarea {
+  display: block; width: 100%; min-height: 30px; padding: 6px 9px 2px; border: 0; outline: none; resize: none; overflow-y: auto;
+  background: transparent; color: var(--xl-text); font: 14px/1.5 var(--ui-font);
+}
+.xl-compose textarea::placeholder { color: #8a8a8a; }
+.xl-compose.is-busy textarea { color: #888; }
+.xl-compose-bar { display: flex; align-items: center; gap: 4px; min-height: 26px; padding: 0 4px 3px 8px; }
+/* 底部框没聚焦、没内容、没有提示时收成一行，像 Excel 的“新批注”占位框 */
+.xl-compose:not(.is-inline):not(:focus-within):not(.has-text):not(.is-busy):has(.xl-compose-note:empty) .xl-compose-bar { display: none; }
+.xl-compose-note { flex: 1; min-width: 0; color: var(--xl-muted); font-size: 12px; line-height: 1.4; overflow-wrap: anywhere; }
+.xl-compose-note.is-error { color: #c42b1c; }
+.xl-compose-send, .xl-compose-cancel { display: inline-flex; align-items: center; justify-content: center; flex: none; width: 26px; height: 22px; border-radius: 3px; }
+.xl-compose-send { color: var(--xl-green); }
+.xl-compose-send:disabled { color: #bdbdbd; }
+.xl-compose-cancel { color: #777; font-size: 12px; }
+.xl-compose-send:not(:disabled):hover, .xl-compose-cancel:hover { background: #e9f2ec; }
+
+.xl-cell-editor { position: absolute; z-index: 14; padding: 0 3px; border: 2px solid var(--xl-green); font: inherit; outline: none; background: #fff; }
+.xl-compose:focus-within .xl-compose-note:empty::before { content: "Ctrl+Enter 发送"; }

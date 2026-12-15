@@ -1,10 +1,10 @@
 // 批注回复框（仿 Excel 线程批注的答复框）：Ctrl / ⌘ + Enter 发布，草稿按 key 存在调用方的 Map 里
+import { icon } from "./icons";
+
 export interface ReplyResult {
   ok: boolean;
   /** 成功时是给用户看的结果（“已发布”或服务器的审核提示），失败时是服务器给的原因 */
   message: string;
-  /** 新回帖不在已加载的页里时，提供“查看”跳过去 */
-  view?: () => void;
 }
 
 export interface ComposerOptions {
@@ -20,12 +20,10 @@ export interface ComposerOptions {
 export interface ComposerHandle {
   element: HTMLElement;
   focus(): void;
-  setNote(text: string, tone?: "error", action?: { label: string; run(): void }): void;
+  setNote(text: string, tone?: "error"): void;
 }
 
 const MAX_HEIGHT_PX = 160;
-const SEND_ICON = '<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M1.5 2.2 14.6 8 1.5 13.8l1.6-5.1L9 8 3.1 7.3z" fill="currentColor"/></svg>';
-
 function button(className: string, title: string): HTMLButtonElement {
   const node = document.createElement("button");
   node.type = "button";
@@ -41,17 +39,19 @@ export function createComposer(options: ComposerOptions): ComposerHandle {
   const input = document.createElement("textarea");
   input.rows = 1;
   input.placeholder = options.placeholder;
+  input.setAttribute("aria-label", options.placeholder);
   input.value = options.drafts.get(options.draftKey) ?? "";
   const bar = document.createElement("div");
   bar.className = "xl-compose-bar";
   const note = document.createElement("span");
   note.className = "xl-compose-note";
   const send = button("xl-compose-send", "发布 (Ctrl+Enter)");
-  send.innerHTML = SEND_ICON;
+  note.setAttribute("role", "status");
+  send.append(icon("send"));
   bar.append(note);
   if (options.onCancel) {
     const cancel = button("xl-compose-cancel", "取消 (Esc)");
-    cancel.textContent = "✕";
+    cancel.append(icon("close", 12));
     cancel.addEventListener("click", () => options.onCancel?.());
     bar.append(cancel);
   }
@@ -59,15 +59,9 @@ export function createComposer(options: ComposerOptions): ComposerHandle {
   element.append(input, bar);
   let busy = false;
 
-  const setNote: ComposerHandle["setNote"] = (text, tone, action) => {
+  const setNote: ComposerHandle["setNote"] = (text, tone) => {
     note.textContent = text;
     note.classList.toggle("is-error", tone === "error");
-    if (action) {
-      const link = button("xl-compose-link", action.label);
-      link.textContent = action.label;
-      link.addEventListener("click", () => action.run());
-      note.append(" · ", link);
-    }
   };
 
   /** 随内容长高，超过上限后在框内滚动 */
@@ -106,6 +100,7 @@ export function createComposer(options: ComposerOptions): ComposerHandle {
     sync();
   }
 
+  input.addEventListener("focus", fit);
   input.addEventListener("input", () => {
     if (input.value) options.drafts.set(options.draftKey, input.value);
     else options.drafts.delete(options.draftKey);

@@ -1,3 +1,4 @@
+import { isolateExcelDocument } from "../../src/remake/excel/host/isolation";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 function stubChrome(sync: Record<string, unknown>) {
@@ -39,6 +40,7 @@ describe("content script bootstrap", () => {
   it("hands the whole page to the Excel skin and never releases the guard", async () => {
     stubChrome({ skin: "excel" });
     window.history.pushState({}, "", "/forum.php");
+    isolateExcelDocument(window);
     await import("../../src/platform/bootstrap");
     await vi.waitFor(() => expect(excelFrame()).not.toBeNull());
     await new Promise((resolve) => setTimeout(resolve, 30));
@@ -48,8 +50,10 @@ describe("content script bootstrap", () => {
 
   it("keeps users of the retired Excel switch on the Excel skin", async () => {
     stubChrome({ displayMode: "excel" });
+    isolateExcelDocument(window);
     await import("../../src/platform/bootstrap");
-    await vi.waitFor(() => expect(document.documentElement.dataset.omchhExcel).toBe("1"));
+    await vi.waitFor(() => expect(excelFrame()).not.toBeNull());
+    expect(document.documentElement.dataset.omchhExcel).toBe("1");
   });
 
   it("shows the original page once after “open original” even on the Excel skin", async () => {

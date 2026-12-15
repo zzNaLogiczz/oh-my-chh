@@ -1,0 +1,60 @@
+/* ---------- 菜单 / 对话框 ---------- */
+.xl-menu { position: fixed; z-index: 80; min-width: 210px; padding: 4px 0; background: #fff; border: 1px solid #c8c6c4; box-shadow: 0 6px 16px rgba(0,0,0,.18); font-size: 12px; }
+.xl-menu .mi { display: flex; align-items: center; gap: 0; width: 100%; height: 28px; padding: 0 16px 0 0; text-align: left; white-space: nowrap; }
+.xl-menu .mi .ic { width: 34px; display: grid; place-items: center; color: #444; }
+.xl-menu .mi .kb { margin-left: auto; padding-left: 24px; color: var(--xl-muted); }
+.xl-menu .mi:hover:not(:disabled) { background: #e1dfdd; }
+.xl-menu .mi:disabled { color: #a19f9d; }
+.xl-menu .mi:disabled .ic { color: #c8c6c4; }
+.xl-menu .sep { height: 1px; margin: 4px 0 4px 34px; background: #e1dfdd; }
+.xl-dialog { position: absolute; right: clamp(0px, 100vw - 500px, 40px); top: 18px; max-height: calc(100% - 18px); overflow: auto; z-index: 70; background: #fff; border: 1px solid #8a8886; box-shadow: 0 10px 30px rgba(0,0,0,.25); font-size: 12px; }
+.xl-dialog-title { touch-action: none; cursor: move; height: 32px; display: flex; align-items: center; justify-content: space-between; padding: 0 0 0 12px; user-select: none; }
+.xl-dialog-title button { width: 44px; height: 32px; display: grid; place-items: center; }
+.xl-dialog-title button:hover { background: #c42b1c; color: #fff; }
+.xl-dialog-body { padding: 4px 14px 14px; }
+.xl-dialog-row { display: grid; grid-template-columns: 84px 1fr; align-items: center; gap: 8px; margin-bottom: 8px; }
+.xl-dialog-row input, .xl-dialog-row select { min-width: 0; height: 24px; border: 1px solid #8a8886; padding: 0 6px; background: #fff; font-size: 12px; }
+.xl-dialog-row input:focus, .xl-dialog-row select:focus { outline: none; border-color: var(--xl-green); box-shadow: 0 0 0 1px var(--xl-green); }
+.xl-dialog-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; margin-top: 12px; }
+.xl-toast { position: fixed; left: 50%; bottom: 64px; transform: translateX(-50%); z-index: 150; padding: 7px 14px; background: #323130; color: #fff; border-radius: 3px; font-size: 12px; box-shadow: 0 4px 12px rgba(0,0,0,.25); }
+.xl-btn { min-width: 78px; height: 26px; padding: 0 12px; border: 1px solid #8a8886; background: #fdfdfd; border-radius: 2px; font-size: 12px; }
+.xl-btn:enabled:hover { background: #f3f2f1; }
+.xl-btn-primary { border: 2px solid var(--xl-green); }
+
+/* 自动筛选与右键菜单共用命令行，窄窗口内保留所有操作。 */
+.xl-menu { max-height: 100vh; max-width: 100vw; overflow: auto; }
+.xl-menu .mi:enabled:active, .xl-menu .xl-btn:enabled:active { background: var(--chrome-3); }
+.xl-menu button:focus-visible, .af-list input:focus-visible { outline: 2px solid var(--g); outline-offset: -2px; }
+.xl-filter-menu { width: 270px; padding-bottom: 8px; }
+.af-search { margin: 6px 10px 6px 34px; height: 24px; display: flex; align-items: center; gap: 4px; border: 1px solid #8a8886; padding: 0 6px; }
+.af-search:focus-within { border-color: var(--g); box-shadow: 0 0 0 1px var(--g); }
+.af-search input { flex: 1; border: 0; outline: none; min-width: 0; padding: 0; }
+.af-list { margin: 0 10px 0 34px; height: clamp(90px, 100vh - 280px, 210px); overflow: auto; border: 1px solid var(--chrome-3); padding: 3px 0; }
+.af-list label { display: flex; align-items: center; gap: 6px; padding: 2px 6px; white-space: nowrap; }
+.af-list label:hover { background: var(--chrome); }
+.af-list label:active { background: var(--chrome-2); }
+.af-list label span { overflow: hidden; text-overflow: ellipsis; }
+.af-list label small { margin-left: auto; color: var(--ink-2); font-size: 12px; }
+.af-list input { flex: none; margin: 0; accent-color: var(--g); }
+.af-btns { display: flex; justify-content: flex-end; gap: 8px; padding: 8px 10px 0; }
+
+/* 查找与定位 */
+.xl-dialog button:focus-visible, .xl-goto-list:focus-visible { outline: 2px solid var(--g); outline-offset: -2px; }
+.xl-dialog button:disabled { color: var(--ink-3); }
+.xl-dialog button:enabled:active { background: var(--chrome-3); }
+.xl-dialog-tabs { display: flex; border-bottom: 1px solid var(--head-line); margin-bottom: 12px; }
+.xl-dialog-tabs > * { padding: 4px 14px; border: 1px solid transparent; margin-bottom: -1px; }
+.xl-dialog-tabs span { border-color: var(--head-line); border-bottom-color: #fff; }
+.xl-dialog-tabs button { background: transparent; height: auto; }
+.xl-dialog-hint { color: var(--ink-2); margin: -2px 0 8px 92px; }
+.xl-dialog-foot:not(:empty) { margin-top: 6px; color: var(--ink-2); }
+.xl-find-results { margin-top: 10px; border: 1px solid var(--chrome-3); max-height: 210px; overflow: auto; }
+.xl-find-results table { width: 100%; border-collapse: collapse; }
+.xl-find-results th { text-align: left; font-weight: 400; color: var(--ink-2); background: var(--chrome); padding: 3px 8px; border-bottom: 1px solid var(--chrome-2); position: sticky; top: 0; }
+.xl-find-results td { padding: 3px 8px; border-bottom: 1px solid var(--chrome); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 420px; cursor: pointer; }
+.xl-find-results button { cursor: pointer; }
+.xl-find-results tr:hover td { background: var(--chrome-2); }
+.xl-find-results tr.is-on td { background: #c6e0cf; }
+.xl-goto-list { display: block; width: 100%; border: 1px solid #8a8886; height: 150px; margin: 4px 0 8px; }
+.xl-goto-list option { padding: 2px 8px; overflow: hidden; text-overflow: ellipsis; }
+.xl-goto-list option:hover { background: var(--chrome-2); }

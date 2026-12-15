@@ -19,6 +19,8 @@ function listFiles(dir = dist) {
 const requiredPaths = [
   "dist/manifest.json",
   "dist/content/main.js",
+  "dist/content/excel-start.js",
+  "dist/skin-worker.js",
   "dist/content/preflight.css",
   "dist/popup/index.html",
   "dist/popup/popup.js",

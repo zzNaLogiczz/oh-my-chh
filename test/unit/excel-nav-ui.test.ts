@@ -18,22 +18,21 @@ const article = load<ArticlePage>("article", "https://www.chiphell.com/article-3
 const texts = (row: { cells: ({ text: string } | undefined)[] }) => row.cells.map((cell) => cell?.text ?? "");
 
 describe("navigation grids", () => {
-  it("puts the channel navigation above the boards, one channel per row with clickable sub-categories", () => {
+  it("keeps every channel and all of its sub-categories on one row below the boards", () => {
     const grid = forumIndexGrid(forumIndex);
-    expect(grid.rows[2].cells[0]?.text).toBe("频道导航");
-    const review = grid.rows[3];
+    const header = grid.rows.findIndex((row) => row.cells[0]?.text === "频道");
+    expect(header).toBeGreaterThan(grid.rows.findIndex((row) => row.url?.includes("forum-312-")));
+    expect(grid.rows[header].cells[1]?.text).toBe("栏目");
+    const review = grid.rows[header + 1];
     expect(review.url).toBeUndefined();
     expect(review.cells[0]).toMatchObject({ text: "评测", url: "https://www.chiphell.com/portal.php?mod=list&catid=1" });
     expect(review.cells[1]).toMatchObject({ text: "视频评测", url: "https://www.chiphell.com/portal.php?mod=list&catid=39" });
-    // 二级分类每行最多 5 个，只占表格本身的 B–F 列，多出的折到下一行（A 列留空）
-    expect(review.cells).toHaveLength(6);
-    expect(grid.rows[4].cells[0]).toBeUndefined();
-    expect(grid.rows[4].cells[1]).toMatchObject({ text: forumIndex.channels[0].subs[5].name });
-    const navRows = forumIndex.channels.reduce((sum, channel) => sum + Math.max(1, Math.ceil(channel.subs.length / 5)), 0);
-    const firstBoardGroup = grid.rows.findIndex((row) => row.cells[0]?.text === "我收藏的版块");
-    expect(firstBoardGroup).toBe(3 + navRows);
-    expect(grid.rows.slice(3, firstBoardGroup).every((row) => row.cells.length <= 6)).toBe(true);
-    expect(grid.rows[firstBoardGroup + 1].url).toBe("https://www.chiphell.com/forum-312-1.html");
+    expect(grid.rows.length - header - 1).toBe(forumIndex.channels.length);
+    forumIndex.channels.forEach((channel, i) => {
+      const cells = grid.rows[header + i + 1].cells;
+      expect(cells.map((cell) => cell?.url)).toEqual([channel.url, ...channel.subs.map((link) => link.url)]);
+      expect(cells.length).toBeLessThanOrEqual(grid.columns.length);
+    });
   });
 
   it("lists channel articles; the category cell opens that sub-category", () => {
@@ -80,7 +79,9 @@ describe("grid width", () => {
     const host = document.createElement("div");
     renderGrid(host, { columns: [{ width: 100 }, { width: 50 }], rows: [{ cells: [{ text: "x".repeat(500) }] }], merges: [], frozenRows: 0, frozenCols: 0 },
       { onSelect: vi.fn(), onActivate: vi.fn(), onNearEnd: vi.fn() });
-    expect(host.querySelector<HTMLElement>(".xl-table")!.style.width).toBe(`${40 + 100 + 50 + 64 * 24}px`);
+    const widths = [...host.querySelectorAll("col")].map((col) => parseFloat(col.style.width));
+    expect(widths).toEqual([40, 100, 50, ...Array(24).fill(72)]);
+    expect(host.querySelector<HTMLElement>(".xl-table")!.style.width).toBe(`${widths.reduce((a, b) => a + b)}px`);
   });
 });
 
@@ -90,15 +91,16 @@ describe("cell links", () => {
     const grid = forumIndexGrid(forumIndex);
     const onActivate = vi.fn();
     renderGrid(host, grid, { onSelect: vi.fn(), onActivate, onNearEnd: vi.fn() });
-    const sub = host.querySelector<HTMLElement>('[data-r="3"][data-c="1"]')!;
+    const row = grid.rows.findIndex((item) => item.cells[0]?.text === "评测");
+    const sub = host.querySelector<HTMLElement>(`[data-r="${row}"][data-c="1"]`)!;
     expect(sub.classList.contains("xl-link")).toBe(true);
     sub.dispatchEvent(new MouseEvent("dblclick", { bubbles: true }));
-    expect(onActivate).toHaveBeenCalledWith(grid.rows[3], grid.rows[3].cells[1]);
+    expect(onActivate).toHaveBeenCalledWith(grid.rows[row], grid.rows[row].cells[1]);
   });
 });
 
 describe("ribbon navigation group", () => {
-  const state: NavState = { canBack: true, parent: { name: "版块列表", url: INDEX_URL }, page: 3, lastPage: 3, totalPages: 9, canPrev: true, canNext: true };
+  const state: NavState = { canBack: true, parent: { name: "版块列表", url: INDEX_URL }, page: 3, lastPage: 3, totalPages: 9, canForward: true };
 
   it("stays hidden until the forum sheet supplies a state", () => {
     const root = document.createElement("div");
@@ -114,22 +116,23 @@ describe("ribbon navigation group", () => {
     expect(group.hidden).toBe(true);
   });
 
-  it("forwards back, up, prev, next and page jumps, and disables what is unavailable", () => {
+  it("forwards back, up, forward, refresh and page jumps, and disables what is unavailable", () => {
     const root = document.createElement("div");
     const onNav = vi.fn();
     const shell = renderShell(root, { title: "t", onRibbonTab: vi.fn(), onFileCommand: vi.fn(), onImagesToggle: vi.fn(), onSheetSelect: vi.fn(), onNav });
     shell.setNav(state);
-    for (const action of ["back", "up", "prev", "next"]) root.querySelector<HTMLElement>(`[data-nav="${action}"]`)!.click();
-    expect(onNav.mock.calls.map(([a]) => a)).toEqual([{ kind: "back" }, { kind: "up" }, { kind: "prev" }, { kind: "next" }]);
+    for (const action of ["back", "up", "forward", "refresh"]) root.querySelector<HTMLElement>(`[data-nav="${action}"]`)!.click();
+    expect(onNav.mock.calls.map(([a]) => a)).toEqual([{ kind: "back" }, { kind: "up" }, { kind: "forward" }, { kind: "refresh" }]);
     const input = root.querySelector<HTMLInputElement>(".xl-page-input")!;
     input.value = "7";
     input.dispatchEvent(new KeyboardEvent("keydown", { key: "Enter", bubbles: true }));
     expect(onNav).toHaveBeenLastCalledWith({ kind: "jump", page: 7 });
-    shell.setNav({ ...state, canBack: false, parent: null, canPrev: false, canNext: false, totalPages: 1, page: 1, lastPage: 1 });
-    for (const action of ["back", "up", "prev", "next"]) {
+    shell.setNav({ ...state, canBack: false, parent: null, canForward: false, totalPages: 1, page: 1, lastPage: 1 });
+    for (const action of ["back", "up", "forward"]) {
       expect(root.querySelector<HTMLButtonElement>(`[data-nav="${action}"]`)!.disabled).toBe(true);
     }
     expect(input.disabled).toBe(true);
+    expect(root.querySelector<HTMLButtonElement>('[data-nav="refresh"]')!.disabled).toBe(false);
   });
 });
 
@@ -167,8 +170,11 @@ describe("app navigation", () => {
     const list = load<ExcelPage>("thread-list", "https://www.chiphell.com/forum-283-1.html");
     await show(list, "https://www.chiphell.com/forum-283-1.html");
     expect(root.querySelector<HTMLElement>(".xl-navgroup")!.hidden).toBe(false);
-    expect(root.querySelector<HTMLButtonElement>('[data-nav="prev"]')!.disabled).toBe(true);
-    click("next");
+    expect(root.querySelector<HTMLButtonElement>('[data-nav="back"]')!.disabled).toBe(true);
+    const page = root.querySelector<HTMLInputElement>(".xl-page-input")!;
+    expect(page.value).toBe("1");
+    page.value = "2";
+    page.dispatchEvent(new KeyboardEvent("keydown", { key: "Enter", bubbles: true }));
     await navigated("https://www.chiphell.com/forum-283-2.html");
     click("up");
     await navigated(INDEX_URL);
@@ -193,6 +199,7 @@ describe("app navigation", () => {
   it("jumps to a typed page within the article and keeps the comments pane", async () => {
     await show(article, "https://www.chiphell.com/article-35543-1.html");
     expect(root.querySelector(".xl-comments")).not.toBeNull();
+    root.querySelector<HTMLElement>('[data-tab="home"]')!.click();
     const input = root.querySelector<HTMLInputElement>(".xl-page-input")!;
     input.value = "4";
     input.dispatchEvent(new KeyboardEvent("keydown", { key: "Enter", bubbles: true }));
@@ -207,6 +214,7 @@ describe("app navigation", () => {
     expect(second.parent?.url).toBe("https://www.chiphell.com/forum-319-1.html");
     await show(second, "https://www.chiphell.com/forum.php?mod=viewthread&tid=2904948&extra=&page=2");
     await vi.waitFor(() => expect(root.querySelector('.xl-forum td[data-r="0"]')!.textContent).toBe("第二页"));
+    root.querySelector<HTMLElement>('[data-tab="home"]')!.click();
     click("up");
     await navigated("https://www.chiphell.com/forum-319-3.html");
   });

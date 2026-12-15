@@ -1,0 +1,42 @@
+/* 表格宽度由 colgroup 求和。只缩放表格，滚动容器仍占满工作区。 */
+.xl-grid { flex: 1; min-width: 0; overflow: auto; outline: none; background: #fff; position: relative; isolation: isolate; }
+.xl-table { border-collapse: separate; border-spacing: 0; table-layout: fixed; font: 14px/19px var(--cell-font); color: #000; zoom: var(--z, 1); }
+.xl-table th, .xl-table td { height: 20px; padding: 0 3px; border-right: 1px solid var(--grid); border-bottom: 1px solid var(--grid); white-space: nowrap; overflow: hidden; text-overflow: clip; vertical-align: bottom; }
+.xl-table td { background: #fff no-repeat 0 50% / 100% 14px; cursor: cell; font-variant-numeric: tabular-nums; }
+.xl-table th { position: sticky; z-index: 9; background: var(--head); color: #444; font: 12px/19px var(--ui-font); text-align: center; border-color: var(--head-line); }
+.xl-table thead th { top: 0; z-index: 11; }
+.xl-table thead .xl-corner, .xl-table thead .xl-outline { z-index: 13; }
+.xl-corner::before { content: ""; position: absolute; right: 2px; bottom: 2px; border-left: 9px solid transparent; border-bottom: 9px solid #b3b0ad; }
+.xl-table .xl-outline { left: 0; padding: 0; }
+.xl-table tbody .xl-outline { background-color: #fff; border-bottom-color: transparent; vertical-align: middle; }
+.xl-table .xl-outline button { width: 10px; cursor: pointer; }
+.xl-table .xl-group-line { background: linear-gradient(#605e5c, #605e5c) center / 1px 100% no-repeat; }
+.xl-table .xl-outline .xl-group-toggle { width: 13px; height: 13px; line-height: 10px; border: 1px solid #605e5c; background: #fff; display: grid; place-items: center; margin: auto; }
+.xl-table .xl-outline button:hover { background: var(--g-soft); }
+.xl-table .xl-head-active { background: #e1dfdd; color: var(--g-dark); font-weight: 600; }
+.xl-colhead.xl-head-active { box-shadow: inset 0 -2px 0 var(--g); }
+.xl-rowhead.xl-head-active { box-shadow: inset -2px 0 0 var(--g); }
+.xl-table .xl-overflow { overflow: visible; }
+.xl-overflow > span { display: inline-block; position: relative; z-index: 1; vertical-align: bottom; background-color: inherit; overflow: hidden; pointer-events: none; text-decoration: inherit; }
+.xl-sel { outline: 2px solid var(--g); outline-offset: -1px; position: relative; z-index: 2; }
+.xl-sel::after { content: ""; position: absolute; right: -3px; bottom: -3px; width: 6px; height: 6px; background: var(--g); border: 1px solid #fff; z-index: 3; }
+.xl-table .xl-link { color: var(--link); text-decoration: underline; cursor: pointer; }
+.xl-table .xl-link:hover { color: #034e9c; }
+.xl-has-comment, .xl-new-mark { position: relative; }
+.xl-has-comment::before, .xl-new-mark::before { content: ""; position: absolute; right: 0; top: 0; border-left: 6px solid transparent; border-top: 6px solid var(--comment); z-index: 2; }
+.xl-new-mark::before { left: 0; right: auto; border-right: 6px solid transparent; border-top-color: var(--newmark); border-left: 0; }
+.xl-table .xl-filter-head { font-weight: 700; background-color: #dce9e1; border-bottom-color: var(--g-line); padding-right: 20px; position: relative; }
+.xl-filter { position: absolute; right: 2px; bottom: 2px; width: 15px; height: 15px; display: grid; place-items: center; background: #fff; border: 1px solid #a6a6a6; color: #444; border-radius: 1px; }
+.xl-filter:hover { border-color: var(--g); }
+.xl-filter.is-active { color: var(--g); border-color: var(--g); background: #eef6f1; }
+.no-grid .xl-table td { border-color: transparent; }
+.no-heads .xl-table thead, .no-heads .xl-rowhead, .no-heads .xl-corner { visibility: collapse; }
+/* 冻结优先于选区、筛选和角标的相对定位，行列交点必须同时盖住两个方向。 */
+.xl-table td.xl-frozen-row, .xl-table td.xl-frozen-col { position: sticky; z-index: 3; }
+.xl-table td.xl-frozen-row.xl-overflow { z-index: 4; }
+.xl-table td.xl-frozen-col { z-index: 5; }
+.xl-table td.xl-frozen-col.xl-overflow { z-index: 6; }
+.xl-table td.xl-frozen-row.xl-frozen-col { z-index: 7; }
+.xl-table td.xl-frozen-row.xl-frozen-col.xl-overflow { z-index: 8; }
+.xl-table th.xl-frozen-row { z-index: 10; }
+.xl-table thead th.xl-frozen-col { z-index: 12; }

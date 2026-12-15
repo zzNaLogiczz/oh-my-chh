@@ -220,7 +220,7 @@ describe("reply boxes in the comments pane", () => {
   it("puts a reply-to-thread box at the bottom, disabled until there is text", () => {
     const { footer } = mount(vi.fn());
     const box = footer().querySelector<HTMLTextAreaElement>(".xl-compose textarea")!;
-    expect(box.placeholder).toBe("回复楼主…");
+    expect(box.placeholder).toBe("答复主题…");
     const send = footer().querySelector<HTMLButtonElement>(".xl-compose-send")!;
     expect(send.disabled).toBe(true);
     type(box, "   ");
@@ -276,7 +276,7 @@ describe("reply boxes in the comments pane", () => {
     const floor = page.posts[1];
     card(floor.pid).querySelector<HTMLButtonElement>(".xl-reply-stub")!.click();
     const box = card(floor.pid).querySelector<HTMLTextAreaElement>(".xl-compose textarea")!;
-    expect(box.placeholder).toBe(`答复 ${floor.author}…`);
+    expect(box.placeholder).toBe(`答复 #${floor.floor} ${floor.author}…`);
     expect(document.activeElement).toBe(box);
     type(box, "同意楼上的看法");
     ctrlEnter(box);
@@ -387,8 +387,9 @@ describe("replying from the Excel app", () => {
   it("shows the new floor in place when the thread's last page is already loaded", async () => {
     const page = lastPage(replyablePage());
     await openThread(page);
-    const floorRows = () => root.querySelectorAll(".xl-forum td.xl-has-comment").length;
+    const floorRows = () => [...root.querySelectorAll('.xl-forum td[data-c="0"]')].filter((td) => /^\d+$/.test(td.textContent ?? "")).length;
     const rowsBefore = floorRows();
+    expect(rowsBefore).toBe(page.posts.length);
     const reply = await replyFromBottom("楼主辛苦了，支持一下");
     send({ type: "reply-result", replyId: reply.replyId, outcome: { ok: true, message: "非常感谢，回复发布成功，现在将转入主题页，请稍候……", pid: "55501234" } });
     await vi.waitFor(() => expect(received).toContainEqual({ type: "navigate", url: findPostUrl("2192109", "55501234"), append: true }));
@@ -401,21 +402,18 @@ describe("replying from the Excel app", () => {
     expect(root.querySelector(".xl-comments-foot .xl-compose-note")?.textContent).toBe("已发布");
   });
 
-  it("stays on the current page and offers 查看 when the new floor lands on a later page", async () => {
+  it("appends and focuses the acknowledged floor automatically even when it is several pages away", async () => {
     const page = replyablePage();
     await openThread(page);
     const reply = await replyFromBottom("楼主辛苦了，支持一下");
     send({ type: "reply-result", replyId: reply.replyId, outcome: { ok: true, message: "非常感谢，回复发布成功", pid: "55501234" } });
-    const view = await vi.waitFor(() => {
-      const link = root.querySelector<HTMLButtonElement>(".xl-comments-foot .xl-compose-note button");
-      expect(link?.textContent).toBe("查看");
-      return link!;
-    });
-    expect(received.some((m) => m.type === "navigate")).toBe(false);
-    view.click();
-    await vi.waitFor(() => expect(received).toContainEqual({ type: "navigate", url: findPostUrl("2192109", "55501234"), append: false }));
-    send({ type: "page", requestId: 3, url: THREAD_URL, page: { ...lastPage(page), posts: [...page.posts.slice(-2), newPost(page)] }, append: false, canBack: true });
+    await vi.waitFor(() => expect(received).toContainEqual({ type: "navigate", url: findPostUrl("2192109", "55501234"), append: true }));
+    const unrelated = { ...newPost(page), pid: "55501233", floor: 212 };
+    send({ type: "page", requestId: 3, url: THREAD_URL, page: { ...lastPage(page), posts: [unrelated, newPost(page)] }, append: true, canBack: true });
     await vi.waitFor(() => expect(root.querySelector(".xl-card.is-current")?.getAttribute("data-pid")).toBe("55501234"));
+    expect(root.querySelectorAll(".xl-card")).toHaveLength(page.posts.length + 1);
+    expect(root.querySelector('[data-pid="55501233"]')).toBeNull();
+    expect(root.querySelector(".xl-sel")?.textContent).toBe("楼主辛苦了，支持一下");
   });
 
   it("passes on what the server says when a reply is held for moderation", async () => {
@@ -439,8 +437,9 @@ describe("replying from the Excel app", () => {
       return found!;
     });
     card.click();
-    // 前两行是标题行和表头
-    const row = 2 + page.posts.length + 3;
+    // 标题、元信息、表头和分页标记各占一行。
+    const row = 3 + page.posts.length + 1 + 3;
+    expect(root.querySelector(`td[data-r="${3 + page.posts.length}"][data-c="2"]`)?.textContent).toBe("第 2 页");
     expect(root.querySelector(".xl-forum td.xl-sel")?.getAttribute("data-r")).toBe(String(row));
   });
 });

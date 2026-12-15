@@ -119,3 +119,17 @@ export function findPostUrl(tid: string, pid: string): string {
 export function forumIndexLink(base: string): NavLink {
   return { name: "版块列表", url: absUrl("forum.php", base) ?? "https://www.chiphell.com/forum.php" };
 }
+
+/** 导航只接受网页链接，排除账号操作、带凭据链接和原页定位锚点。 */
+export function safeLink(href: string | null | undefined, base: string): string | null {
+  if (!href?.trim() || href.trim().startsWith("#")) return null;
+  const link = absUrl(href, base);
+  if (!link) return null;
+  const url = new URL(link);
+  if (url.username || url.password) return null;
+  for (const [key, value] of url.searchParams) {
+    if (/^(formhash|auth|token)$/i.test(key)) return null;
+    if (/^(action|op|do|mod)$/i.test(key) && /^(logout|delete|remove|ignore|clear|markread|del|vote|recommend)$/i.test(value)) return null;
+  }
+  return link;
+}
